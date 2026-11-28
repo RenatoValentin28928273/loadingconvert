@@ -74,7 +74,11 @@ export default async function handler(req, res) {
       lcp: m("largest-contentful-paint"),
       cls: m("cumulative-layout-shift"),
       tbt: m("total-blocking-time"),
-      peso: m("total-byte-weight"),
+      peso: (() => {
+        const b = lh?.audits?.["total-byte-weight"]?.numericValue;
+        if (b == null) return null;
+        return b >= 1_000_000 ? `${(b / 1_048_576).toFixed(1).replace(".", ",")} MB` : `${Math.round(b / 1024)} KB`;
+      })(),
     },
     screenshot: lh?.audits?.["final-screenshot"]?.details?.data || null,
     // Material para o relatório com IA (enviado de volta em /api/relatorio)
