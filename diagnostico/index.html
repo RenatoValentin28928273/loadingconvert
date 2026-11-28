@@ -91,6 +91,7 @@
   .exemplo small{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
   .exemplo div{font-size:13.5px;color:var(--txt);white-space:pre-line}
   .exemplo code{display:block;font:12px/1.5 ui-monospace,Consolas,monospace;color:var(--acc);white-space:pre;overflow-x:auto;padding-bottom:2px}
+  .ex-img{display:block;width:100%;max-width:260px;border-radius:10px;border:1px solid #2A2A30;margin:2px 0 8px;cursor:zoom-in}
   .print{margin-top:10px}
   .recorte{position:relative;overflow:hidden;border-radius:10px;border:1px solid var(--line);background:#fff;max-width:100%}
   .recorte img{position:absolute;max-width:none}
@@ -407,10 +408,15 @@
     acess: { t: "Texto cinza-claro (#999999) sobre fundo branco tem contraste baixo. Use #555555 ou mais escuro para textos pequenos." },
     seo: { c: '<!-- confira que a página NÃO tem: -->\n<meta name="robots" content="noindex">' },
   };
+  // Imagens de exemplo (loja fictícia), geradas por scripts/gerar_exemplos.py
+  const COM_IMAGEM = new Set(["preco", "parcelas", "pix", "botao", "avaliacoes", "troca", "seguranca", "cnpj", "cep", "prazo", "frete", "faq", "whatsapp", "descricao", "title", "metadesc", "schema", "h1"]);
   const exemploHtml = (id) => {
     const ex = EXEMPLOS[id];
     if (!ex) return "";
-    return `<div class="exemplo"><small>Exemplo</small>${ex.c ? `<code>${esc(ex.c)}</code>` : `<div>${esc(ex.t)}</div>`}</div>`;
+    const img = COM_IMAGEM.has(id)
+      ? `<a href="/diagnostico/exemplos/${id}.jpg" target="_blank" rel="noopener" title="Ampliar"><img class="ex-img" src="/diagnostico/exemplos/${id}.jpg" loading="lazy" alt="Exemplo aplicado numa loja fictícia"></a>`
+      : "";
+    return `<div class="exemplo"><small>Exemplo${img ? " · loja fictícia" : ""}</small>${img}${ex.c ? `<code>${esc(ex.c)}</code>` : `<div>${esc(ex.t)}</div>`}</div>`;
   };
 
   // ===== Prints de evidência =====
