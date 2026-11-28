@@ -8,6 +8,7 @@
 <link rel="icon" href="/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/cabecalho.css">
 <style>
   :root{--bg:#0E0E10;--bg2:#16161A;--line:#26262C;--txt:#F5F3EE;--mut:#A3A19B;--acc:#C6F432;--ink:#0E0E10;--red:#FF6B5A;--yel:#F5C451;--r:18px}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -21,10 +22,7 @@
   p{text-wrap:pretty}
   .muted{color:var(--mut)}
   .eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
-  nav{border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:68px}
-  nav img{height:26px}
-  nav a.lk{font-size:15px;color:var(--mut);text-decoration:none}
+  html{scroll-padding-top:70px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--acc);color:var(--ink);font:inherit;font-weight:800;font-size:17px;padding:16px 26px;border-radius:999px;border:0;cursor:pointer;text-decoration:none}
   .btn:disabled{opacity:.6;cursor:wait}
   .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
@@ -162,7 +160,10 @@
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a href="/"><img src="/logo.svg" alt="loadingconvert"></a><a class="lk" href="/">Conheça a loadingconvert →</a></div></nav>
+<nav class="simples">
+  <svg class="anel" aria-hidden="true"><rect width="100%" height="100%" rx="29"/><rect class="luz l1" width="100%" height="100%" rx="29" pathLength="100"/><rect class="luz l2" width="100%" height="100%" rx="29" pathLength="100"/><rect class="luz l3" width="100%" height="100%" rx="29" pathLength="100"/></svg>
+  <div class="wrap"><a href="/"><img src="/logo.svg" alt="loadingconvert"></a><a class="lk" href="/"><span class="so-d">Conheça a loadingconvert →</span><span class="so-m">Ver o site</span></a></div>
+</nav>
 
 <header class="hero">
   <div class="wrap">
