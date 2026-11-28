@@ -11,3 +11,17 @@
 | 7 Comparativo | imagem | 18057462005810491 |
 | 8 Auditoria em 60s | carrossel 6 | 18121424237098983 |
 | 9 Oferta (fixar) | imagem | 18078812375752200 |
+
+## Leva 2 (28/11/2026)
+
+| Post | Formato | Media ID |
+|---|---|---|
+| 10 Troque a página | imagem | 18072844442632033 |
+| 11 6 provas sociais | carrossel 8 | 18056663828817489 |
+| 12 Teste do polegar | imagem | 18113707094462307 |
+| 13 Message match | carrossel 6 | 18473769979141538 |
+| 14 Loading | imagem | 18130729354662755 |
+| 15 Desconto | imagem | 17867241684695910 |
+| 16 Descreve × vende | imagem | 18030327500870613 |
+| 17 FAQ que vende | carrossel 7 | 17941203993126932 |
+| 18 Sua loja carrega (fixar) | imagem | 18142386973623875 |

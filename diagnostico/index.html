@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico grátis da sua página de produto | loadingconvert</title>
+<meta name="description" content="Cole o link da sua página de produto e receba em segundos uma nota de conversão, os maiores vazamentos e um plano de ajustes.">
+<link rel="icon" href="/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0E0E10;--bg2:#16161A;--line:#26262C;--txt:#F5F3EE;--mut:#A3A19B;--acc:#C6F432;--ink:#0E0E10;--red:#FF6B5A;--yel:#F5C451;--r:18px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:'Inter Tight',system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{letter-spacing:-.03em;line-height:1.1;text-wrap:balance}
+  h1{font-size:clamp(36px,5.6vw,64px);font-weight:800}
+  h2{font-size:clamp(26px,3.6vw,38px);font-weight:800;margin-bottom:12px}
+  h3{font-size:19px;font-weight:700}
+  p{text-wrap:pretty}
+  .muted{color:var(--mut)}
+  .eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+  nav{border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:68px}
+  nav img{height:26px}
+  nav a.lk{font-size:15px;color:var(--mut);text-decoration:none}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--acc);color:var(--ink);font:inherit;font-weight:800;font-size:17px;padding:16px 26px;border-radius:999px;border:0;cursor:pointer;text-decoration:none}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+  .card{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+  section{padding:64px 0}
+
+  /* Hero + formulário */
+  .hero{padding:72px 0 40px;text-align:center}
+  .hero h1 span{color:var(--acc)}
+  .hero .lead{font-size:19px;color:var(--mut);max-width:620px;margin:18px auto 32px}
+  .scan{display:flex;gap:10px;max-width:680px;margin:0 auto;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:8px}
+  .scan input{flex:1;min-width:0;background:transparent;border:0;color:var(--txt);font:inherit;font-size:17px;padding:0 18px;outline:none}
+  @media(max-width:640px){.scan{flex-direction:column;border-radius:22px}.scan input{padding:14px}}
+  .bullets{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin-top:22px;color:var(--mut);font-size:15px}
+  .bullets span::before{content:"✓ ";color:var(--acc);font-weight:800}
+  .erro{color:var(--red);margin-top:14px;min-height:22px}
+
+  /* Carregando */
+  #loading{display:none;text-align:center;padding:40px 0 80px}
+  .loadbar{display:flex;gap:8px;justify-content:center;margin-bottom:22px}
+  .loadbar i{width:30px;height:12px;border-radius:4px;background:var(--txt);opacity:.15;animation:fill 2s infinite}
+  .loadbar i:nth-child(2){animation-delay:.2s}.loadbar i:nth-child(3){animation-delay:.4s}.loadbar i:nth-child(4){animation-delay:.6s}
+  @keyframes fill{0%,100%{opacity:.15}40%,70%{opacity:1;background:var(--acc)}}
+  #passo{font-size:18px;font-weight:600}
+
+  /* Resultado */
+  #resultado{display:none}
+  .topo{display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:start}
+  @media(max-width:760px){.topo{grid-template-columns:1fr}}
+  .gauge{text-align:center}
+  .gauge svg{width:200px;height:200px}
+  .gauge .n{font-size:56px;font-weight:800;letter-spacing:-.04em}
+  .shot{width:100%;max-width:220px;border-radius:22px;border:6px solid #2A2A30;display:block;margin:20px auto 0}
+  .shot[hidden]{display:none}
+  .cats{display:grid;gap:14px}
+  .cat .row{display:flex;justify-content:space-between;font-weight:600;margin-bottom:6px}
+  .bar{height:10px;border-radius:99px;background:#2A2A30;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:99px}
+  .metricas{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+  @media(max-width:640px){.metricas{grid-template-columns:repeat(2,1fr)}}
+  .met{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .met b{display:block;font-size:20px}.met span{font-size:13px;color:var(--mut)}
+  .leaks{display:grid;gap:12px;margin-top:20px}
+  .leak{display:flex;gap:16px;align-items:flex-start}
+  .leak .num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--red);color:var(--ink);display:grid;place-items:center;font-weight:800}
+  .leak p{color:var(--mut);margin-top:4px}
+  .aviso{background:#2A2410;border:1px solid #5A4A10;color:#F5E3A0;border-radius:12px;padding:12px 16px;margin-top:16px;font-size:15px}
+
+  /* Gate */
+  .gate{position:relative;margin-top:28px}
+  .blur{filter:blur(6px);pointer-events:none;user-select:none;opacity:.55;min-height:680px}
+  .gate form{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px}
+  .gate .box{background:var(--bg);border:1px solid var(--acc);border-radius:var(--r);padding:28px;max-width:460px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+  .field{margin-top:12px}
+  .field input,.field select{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--txt);font:inherit;font-size:16px;padding:13px 14px;border-radius:12px}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mut);margin-top:12px}
+  .consent input{margin-top:3px;accent-color:var(--acc)}
+
+  /* Relatório completo */
+  #completo{display:none}
+  .prio{border-left:4px solid var(--acc);padding:6px 0 6px 18px;margin-top:18px}
+  .tags{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:#2A2A30}
+  .tag.alto{background:var(--red);color:var(--ink)}
+  .checks{list-style:none;display:grid;gap:10px;margin-top:16px}
+  .checks li{display:flex;gap:12px}
+  .checks li small{display:block;color:var(--mut)}
+  .st{flex:none;width:22px;text-align:center;font-weight:800}
+  .final{text-align:center;padding:72px 0;background:radial-gradient(ellipse at top,#1D2410 0%,var(--bg) 65%)}
+  footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="/"><img src="/logo.svg" alt="loadingconvert"></a><a class="lk" href="/">Conheça a loadingconvert →</a></div></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Ferramenta gratuita</p>
+    <h1 style="margin-top:14px">Sua loja carrega.<br><span>Mas converte?</span></h1>
+    <p class="lead">Cole o link da sua página de produto. Em menos de 1 minuto você recebe uma nota de conversão, os maiores vazamentos de venda e o que ajustar primeiro.</p>
+    <form class="scan" id="formScan">
+      <input id="url" type="text" inputmode="url" autocomplete="url" placeholder="https://sualoja.com.br/produto" required>
+      <button class="btn" id="btnScan" type="submit">Analisar minha página</button>
+    </form>
+    <p class="erro" id="erroScan"></p>
+    <div class="bullets"><span>Velocidade no celular</span><span>Oferta, Pix e parcelamento</span><span>Frete e confiança</span><span>Plano de ajustes com IA</span></div>
+  </div>
+</header>
+
+<div id="loading" class="wrap">
+  <div class="loadbar"><i></i><i></i><i></i><i></i></div>
+  <p id="passo">Carregando sua página…</p>
+  <p class="muted" style="margin-top:6px">Isso leva de 20 a 50 segundos. O Google testa a página como se fosse um celular em 4G.</p>
+</div>
+
+<main id="resultado" class="wrap">
+  <section style="padding-top:20px">
+    <div class="topo">
+      <div class="card gauge">
+        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#2A2A30" stroke-width="10"/>
+          <circle id="arc" cx="60" cy="60" r="52" fill="none" stroke-width="10" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
+          <text x="60" y="68" text-anchor="middle" fill="#F5F3EE" font-size="34" font-weight="800" font-family="Inter Tight" id="notaTxt">–</text></svg>
+        <p class="muted">Nota de conversão</p>
+        <img class="shot" id="shot" alt="Print da página no celular" hidden>
+      </div>
+      <div class="card">
+        <p class="muted" id="urlAnalisada" style="word-break:break-all;font-size:14px"></p>
+        <h2 style="margin-top:6px" id="veredito"></h2>
+        <div class="cats" id="cats" style="margin-top:18px"></div>
+        <div class="metricas" id="metricas"></div>
+        <div id="avisos"></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="card">
+      <p class="eyebrow">Onde você está perdendo vendas</p>
+      <h2 style="margin-top:8px">Os 3 maiores vazamentos</h2>
+      <div class="leaks" id="top3"></div>
+    </div>
+
+    <div class="gate" id="gate">
+      <div class="card blur" aria-hidden="true">
+        <h2>Plano de ajustes completo</h2>
+        <div class="prio"><h3>Prioridade 1 — ajuste de maior impacto</h3><p class="muted">Explicação do problema encontrado na sua página e como corrigir passo a passo…</p></div>
+        <div class="prio"><h3>Prioridade 2 — ajuste de impacto médio</h3><p class="muted">Explicação do problema encontrado na sua página e como corrigir passo a passo…</p></div>
+        <div class="prio"><h3>Prioridade 3</h3><p class="muted">Explicação detalhada…</p></div>
+        <div class="prio"><h3>Checklist com 28 pontos</h3><p class="muted">Velocidade, oferta, confiança, frete, conteúdo e mobile…</p></div>
+      </div>
+      <form id="formLead">
+        <div class="box">
+          <p class="eyebrow">Grátis</p>
+          <h3 style="font-size:24px;margin-top:6px">Receba o plano de ajustes completo</h3>
+          <p class="muted" style="margin-top:6px;font-size:15px">Plano escrito com IA para a sua página, mais o checklist com todos os 28 pontos.</p>
+          <div class="field"><input id="nome" placeholder="Seu nome" required autocomplete="name"></div>
+          <div class="field"><input id="email" type="email" placeholder="E-mail" required autocomplete="email"></div>
+          <div class="field"><input id="whats" type="tel" placeholder="WhatsApp com DDD" required autocomplete="tel"></div>
+          <div class="field"><select id="fat"><option value="">Faturamento mensal da loja</option><option>Até R$ 30 mil</option><option>R$ 30 mil a R$ 100 mil</option><option>R$ 100 mil a R$ 500 mil</option><option>Acima de R$ 500 mil</option></select></div>
+          <label class="consent"><input type="checkbox" id="consent" required> Aceito receber o relatório e ser contatado pela loadingconvert por e-mail e WhatsApp. Meus dados não serão compartilhados.</label>
+          <button class="btn" id="btnLead" style="width:100%;margin-top:16px" type="submit">Ver meu plano completo</button>
+          <p class="erro" id="erroLead"></p>
+        </div>
+      </form>
+    </div>
+
+    <div id="completo">
+      <div class="card" style="margin-top:28px" id="iaCard">
+        <p class="eyebrow">Plano de ajustes</p>
+        <h2 style="margin-top:8px">O que fazer, em ordem de impacto</h2>
+        <p class="muted" id="iaResumo"></p>
+        <div id="iaPrio"></div>
+        <div id="iaExtra"></div>
+      </div>
+      <div class="card" style="margin-top:20px">
+        <p class="eyebrow">Checklist completo</p>
+        <h2 style="margin-top:8px">Todos os pontos analisados</h2>
+        <div id="checks"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <h2>Quer que a gente corrija isso com você?</h2>
+    <p class="muted" style="max-width:560px;margin:10px auto 26px">Na auditoria ao vivo de 30 minutos, a gente revisa sua página com você e monta o plano de execução. Sem compromisso.</p>
+    <a class="btn" id="ctaWhats" target="_blank" rel="noopener" href="#">Agendar auditoria grátis →</a>
+    <p style="margin-top:16px"><a class="muted" href="#" id="novaAnalise">Analisar outra página</a></p>
+  </section>
+</main>
+
+<footer>© <span id="yr"></span> loadingconvert · CRO para e-commerce</footer>
+
+<script>
+  // >>> Troque pelo número real (formato 55DDDNUMERO)
+  const WHATSAPP = "5500000000000";
+
+  const $ = (id) => document.getElementById(id);
+  let analise = null;
+  const cor = (n) => (n == null ? "#4A4A52" : n >= 75 ? "#C6F432" : n >= 50 ? "#F5C451" : "#FF6B5A");
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const passos = ["Carregando sua página…", "Testando a velocidade no celular…", "Procurando preço, Pix e parcelamento…", "Checando frete, prazo e confiança…", "Calculando sua nota…"];
+
+  $("formScan").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    $("erroScan").textContent = "";
+    $("btnScan").disabled = true;
+    $("resultado").style.display = "none";
+    $("loading").style.display = "block";
+    let i = 0;
+    const timer = setInterval(() => { i = Math.min(i + 1, passos.length - 1); $("passo").textContent = passos[i]; }, 8000);
+    $("passo").textContent = passos[0];
+    try {
+      const r = await fetch("/api/analisar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: $("url").value }) });
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.erro || "Não foi possível analisar.");
+      analise = data;
+      mostrarResultado(data);
+    } catch (err) {
+      $("erroScan").textContent = err.message || "Erro inesperado. Tente de novo.";
+    } finally {
+      clearInterval(timer);
+      $("btnScan").disabled = false;
+      $("loading").style.display = "none";
+    }
+  });
+
+  function mostrarResultado(d) {
+    const n = d.nota;
+    $("notaTxt").textContent = n ?? "–";
+    const arc = $("arc");
+    arc.style.stroke = cor(n);
+    arc.style.transition = "stroke-dashoffset 1.2s ease";
+    requestAnimationFrame(() => (arc.style.strokeDashoffset = 326.7 * (1 - (n || 0) / 100)));
+    $("urlAnalisada").textContent = d.url;
+    $("veredito").textContent = n == null ? "Análise parcial" : n >= 75 ? "Boa base. Dá para vender mais com ajustes finos." : n >= 50 ? "Sua página está deixando vendas na mesa." : "Sua página está perdendo muitas vendas.";
+    if (d.screenshot) { $("shot").src = d.screenshot; $("shot").hidden = false; } else $("shot").hidden = true;
+
+    $("cats").innerHTML = Object.values(d.categorias).map((c) => `
+      <div class="cat"><div class="row"><span>${esc(c.nome)}</span><span style="color:${cor(c.nota)}">${c.nota ?? "n/v"}</span></div>
+      <div class="bar"><i style="width:${c.nota ?? 0}%;background:${cor(c.nota)}"></i></div></div>`).join("");
+
+    const m = d.metricas || {};
+    $("metricas").innerHTML = [["Performance", m.performance != null ? m.performance + "/100" : "–"], ["Carregamento (LCP)", m.lcp || "–"], ["Estabilidade (CLS)", m.cls || "–"], ["Peso da página", m.peso || "–"]]
+      .map(([k, v]) => `<div class="met"><b>${esc(v)}</b><span>${k}</span></div>`).join("");
+    $("avisos").innerHTML = (d.avisos || []).map((a) => `<div class="aviso">${esc(a)}</div>`).join("");
+
+    $("top3").innerHTML = d.top3.length
+      ? d.top3.map((t, i) => `<div class="leak"><div class="num">${i + 1}</div><div><h3>${esc(t.label)}</h3><p>${esc(t.dica)}</p></div></div>`).join("")
+      : `<p class="muted">Não encontramos falhas graves nas checagens automáticas. A auditoria ao vivo encontra os ajustes finos.</p>`;
+
+    $("gate").style.display = "block";
+    $("completo").style.display = "none";
+    $("ctaWhats").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Olá! Fiz o diagnóstico da minha página (nota ${n ?? "-"}) e quero agendar a auditoria: ${d.url}`)}`;
+    $("resultado").style.display = "block";
+    $("resultado").scrollIntoView({ behavior: "smooth" });
+  }
+
+  $("formLead").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!analise) return;
+    $("erroLead").textContent = "";
+    $("btnLead").disabled = true;
+    $("btnLead").textContent = "Escrevendo seu plano… (até 40 s)";
+    try {
+      const lead = { nome: $("nome").value, email: $("email").value, whatsapp: $("whats").value, faturamento: $("fat").value, consentimento: $("consent").checked };
+      const r = await fetch("/api/relatorio", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lead, analise }) });
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.erro || "Não foi possível gerar o relatório.");
+      mostrarCompleto(data);
+    } catch (err) {
+      $("erroLead").textContent = err.message;
+    } finally {
+      $("btnLead").disabled = false;
+      $("btnLead").textContent = "Ver meu plano completo";
+    }
+  });
+
+  function mostrarCompleto({ ia, aviso }) {
+    $("gate").style.display = "none";
+    if (ia) {
+      $("iaResumo").textContent = ia.resumo;
+      $("iaPrio").innerHTML = ia.prioridades.map((p, i) => `
+        <div class="prio"><h3>${i + 1}. ${esc(p.titulo)}</h3>
+        <p class="muted" style="margin-top:6px"><b style="color:var(--txt)">Problema:</b> ${esc(p.problema)}</p>
+        <p class="muted" style="margin-top:4px"><b style="color:var(--txt)">Como corrigir:</b> ${esc(p.como_corrigir)}</p>
+        <div class="tags"><span class="tag ${p.impacto === "alto" ? "alto" : ""}">Impacto ${esc(p.impacto)}</span><span class="tag">Esforço ${esc(p.esforco)}</span></div></div>`).join("");
+      $("iaExtra").innerHTML = `
+        ${ia.pontos_fortes?.length ? `<h3 style="margin-top:26px">O que já está bom</h3><ul class="checks">${ia.pontos_fortes.map((s) => `<li><span class="st" style="color:var(--acc)">✓</span><span>${esc(s)}</span></li>`).join("")}</ul>` : ""}
+        <h3 style="margin-top:26px">Sugestão de título para o produto</h3><p style="font-size:20px;font-weight:700;margin-top:6px">“${esc(ia.titulo_sugerido)}”</p>
+        <p class="muted" style="margin-top:22px">${esc(ia.proximo_passo)}</p>`;
+    } else {
+      $("iaResumo").textContent = aviso || "";
+      $("iaPrio").innerHTML = ""; $("iaExtra").innerHTML = "";
+    }
+    const icone = { true: ["✓", "var(--acc)"], false: ["✕", "var(--red)"], null: ["?", "var(--mut)"] };
+    const cats = analise.categorias;
+    $("checks").innerHTML = Object.entries(cats).map(([id, c]) => `
+      <h3 style="margin-top:24px">${esc(c.nome)} <span class="muted" style="font-weight:500">· ${c.nota ?? "n/v"}</span></h3>
+      <ul class="checks">${analise.checks.filter((k) => k.cat === id).map((k) => {
+        const [s, col] = icone[k.ok];
+        return `<li><span class="st" style="color:${col}">${s}</span><span>${esc(k.label)}${k.ok === false ? `<small>${esc(k.dica)}</small>` : k.ok === null ? `<small>Não foi possível verificar automaticamente.</small>` : ""}</span></li>`;
+      }).join("")}</ul>`).join("");
+    $("completo").style.display = "block";
+    $("completo").scrollIntoView({ behavior: "smooth" });
+  }
+
+  $("novaAnalise").addEventListener("click", (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); $("url").focus(); });
+  const q = new URLSearchParams(location.search).get("url");
+  if (q) { $("url").value = q; }
+  $("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

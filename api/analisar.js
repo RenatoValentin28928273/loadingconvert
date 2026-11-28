@@ -1,0 +1,96 @@
+// POST /api/analisar  { url }
+// Diagnóstico gratuito: PageSpeed (mobile) + checagens de CRO no HTML.
+import { validarUrl } from "../lib/url.js";
+import { extrairPagina, rodarChecks, pontuar } from "../lib/checks.js";
+
+const UA =
+  "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1";
+
+async function buscarHtml(url) {
+  try {
+    const r = await fetch(url, {
+      headers: { "User-Agent": UA, "Accept-Language": "pt-BR,pt;q=0.9" },
+      redirect: "follow",
+      signal: AbortSignal.timeout(12000),
+    });
+    const tipo = r.headers.get("content-type") || "";
+    if (!r.ok || !tipo.includes("html")) return { html: "", status: r.status };
+    const html = (await r.text()).slice(0, 3_000_000);
+    return { html, status: r.status, finalUrl: r.url };
+  } catch {
+    return { html: "", status: 0 };
+  }
+}
+
+async function buscarPageSpeed(url) {
+  const p = new URLSearchParams({ url, strategy: "mobile", locale: "pt_BR" });
+  for (const cat of ["performance", "accessibility", "best-practices", "seo"]) p.append("category", cat);
+  if (process.env.PSI_API_KEY) p.set("key", process.env.PSI_API_KEY);
+  try {
+    const r = await fetch(`https://www.googleapis.com/pagespeedonline/v5/runPagespeed?${p}`, {
+      signal: AbortSignal.timeout(50000),
+    });
+    if (!r.ok) return null;
+    return await r.json();
+  } catch {
+    return null;
+  }
+}
+
+export default async function handler(req, res) {
+  if (req.method !== "POST") return res.status(405).json({ erro: "Use POST." });
+
+  let url;
+  try {
+    url = validarUrl(req.body?.url);
+  } catch (e) {
+    return res.status(400).json({ erro: e.message });
+  }
+
+  const [{ html, status, finalUrl }, psi] = await Promise.all([buscarHtml(url), buscarPageSpeed(url)]);
+  if (!html && !psi) {
+    if (status === 404) return res.status(422).json({ erro: "Essa página não existe (erro 404). Confira o link do produto." });
+    return res.status(422).json({
+      erro: "Não conseguimos acessar essa página. Confira se o endereço está certo e se a loja está no ar.",
+    });
+  }
+
+  const pagina = extrairPagina(html);
+  const checks = rodarChecks(pagina, psi, finalUrl || url);
+  const { geral, categorias, vazamentos } = pontuar(checks);
+  const lh = psi?.lighthouseResult;
+  const m = (id) => lh?.audits?.[id]?.displayValue || null;
+
+  res.setHeader("Cache-Control", "no-store");
+  return res.status(200).json({
+    url: finalUrl || url,
+    analisadoEm: new Date().toISOString(),
+    nota: geral,
+    categorias,
+    top3: vazamentos.slice(0, 3).map(({ id, label, dica, cat }) => ({ id, label, dica, cat })),
+    checks,
+    metricas: {
+      performance: lh?.categories?.performance?.score != null ? Math.round(lh.categories.performance.score * 100) : null,
+      lcp: m("largest-contentful-paint"),
+      cls: m("cumulative-layout-shift"),
+      tbt: m("total-blocking-time"),
+      peso: m("total-byte-weight"),
+    },
+    screenshot: lh?.audits?.["final-screenshot"]?.details?.data || null,
+    // Material para o relatório com IA (enviado de volta em /api/relatorio)
+    contexto: {
+      title: pagina.title,
+      h1: pagina.h1s[0] || "",
+      metaDescription: pagina.metaDescription,
+      texto: pagina.texto.slice(0, 12000),
+      htmlAcessivel: pagina.palavras >= 80,
+      statusHttp: status,
+    },
+    avisos: [
+      ...(pagina.palavras < 80
+        ? ["O conteúdo desta página é carregado por JavaScript ou bloqueou nossa leitura. Algumas checagens ficaram como “não verificado”."]
+        : []),
+      ...(!psi ? ["O Google PageSpeed não respondeu. As notas de velocidade ficaram de fora."] : []),
+    ],
+  });
+}

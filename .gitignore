@@ -1,2 +1,6 @@
 __pycache__/
 *.pyc
+automacao/
+node_modules/
+.vercel/
+.playwright-mcp/

@@ -1,0 +1,6 @@
+{
+  "functions": {
+    "api/analisar.js": { "maxDuration": 60 },
+    "api/relatorio.js": { "maxDuration": 60 }
+  }
+}
