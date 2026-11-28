@@ -78,13 +78,30 @@
   .step p{color:var(--mut);margin-top:8px}
 
   /* Antes/depois */
-  .ba{position:relative;aspect-ratio:16/10;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);user-select:none}
-  .ba .pane{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;background-size:cover;background-position:top}
-  .ba .before{background-color:#2A2A30;color:var(--mut)}
-  .ba .after{background-color:#1D2410;color:var(--acc);clip-path:inset(0 0 0 50%)}
-  .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
-  .ba .handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--acc);pointer-events:none}
-  .ba .handle::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--acc);color:var(--acc-ink);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800}
+  .estudo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:56px;align-items:center}
+  .ajustes{list-style:none;counter-reset:a;display:grid;gap:13px;margin:28px 0 34px;font-size:18px}
+  .ajustes li{counter-increment:a;display:flex;align-items:center;gap:14px}
+  .ajustes li::before{content:counter(a);flex:none;width:32px;height:32px;border-radius:50%;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-weight:800;font-size:16px}
+  .telas{display:flex;gap:22px}
+  .tela{width:290px;text-align:center}
+  .tela figcaption{display:inline-block;margin-bottom:14px;padding:5px 16px;border-radius:99px;font-weight:700;font-size:15px;background:var(--bg2);border:1px solid var(--line);color:var(--mut)}
+  .tela.proposta figcaption{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+  .tela img{display:block;width:100%;height:auto;border-radius:30px;border:7px solid #2A2A30;background:#fff}
+  .tela.proposta img{border-color:var(--acc)}
+  .troca{display:none}
+  @media(max-width:1080px){
+    .estudo{grid-template-columns:1fr;gap:44px}
+    .telas{justify-content:center}
+  }
+  @media(max-width:660px){
+    .telas{flex-direction:column;align-items:center;gap:18px}
+    .tela{width:100%;max-width:340px}
+    .tela figcaption{display:none}
+    .troca{display:flex;gap:6px;padding:6px;border-radius:99px;background:var(--bg2);border:1px solid var(--line)}
+    .troca button{font:inherit;font-weight:700;color:var(--mut);background:transparent;border:0;border-radius:99px;padding:12px 26px;cursor:pointer}
+    .troca button[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink)}
+    .telas[data-ver="proposta"] .atual,.telas[data-ver="atual"] .proposta{display:none}
+  }
 
   /* Calculadora */
   .calc{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
@@ -220,18 +237,37 @@
   </div>
 </section>
 
-<!-- ANTES / DEPOIS -->
-<section>
-  <div class="wrap">
-    <span class="eyebrow">Antes e depois</span>
-    <h2>Mesmo tráfego. Página melhor.</h2>
-    <p class="lead" style="margin-bottom:36px">Arraste para comparar.</p>
-    <!-- Para usar prints reais: adicione style="background-image:url('antes.jpg')" em .before e url('depois.jpg') em .after -->
-    <div class="ba" id="ba">
-      <div class="pane before">ANTES</div>
-      <div class="pane after">DEPOIS</div>
-      <div class="handle"></div>
-      <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois">
+<!-- ESTUDO DE REDESIGN (telas geradas por scripts/gerar_telas_lp.py) -->
+<section id="estudo">
+  <div class="wrap estudo">
+    <div>
+      <span class="eyebrow">Estudo de redesign</span>
+      <h2 style="text-wrap:balance">O mesmo produto, com 7 ajustes na página.</h2>
+      <p class="lead">Um exercício nosso para mostrar como pensamos cada parte da página.</p>
+      <ol class="ajustes">
+        <li>A próxima foto aparece na borda</li>
+        <li>Benefício e nota junto do nome</li>
+        <li>Parcela e Pix ao lado do preço</li>
+        <li>Cores e tamanhos à vista</li>
+        <li>Frete e prazo antes do carrinho</li>
+        <li>Troca e garantia perto da decisão</li>
+        <li>Botão de compra sempre na tela</li>
+      </ol>
+      <a class="btn" href="/diagnostico/">Ver o que falta na minha página →</a>
+    </div>
+    <div class="telas" id="telas" data-ver="proposta">
+      <div class="troca" role="group" aria-label="Escolher a tela">
+        <button type="button" data-alvo="atual" aria-pressed="false">Atual</button>
+        <button type="button" data-alvo="proposta" aria-pressed="true">Proposta</button>
+      </div>
+      <figure class="tela atual">
+        <figcaption>Atual</figcaption>
+        <img src="/img/olmeira-atual.webp" width="824" height="1888" loading="lazy" alt="Tela atual: foto única, preço sem parcela, opções em menus e botão discreto no fim da página">
+      </figure>
+      <figure class="tela proposta">
+        <figcaption>Proposta</figcaption>
+        <img src="/img/olmeira-proposta.webp" width="824" height="1888" loading="lazy" alt="Tela proposta: galeria com a próxima foto, nota, parcela e Pix, cores e tamanhos abertos, frete, garantias e botão fixo">
+      </figure>
     </div>
   </div>
 </section>
@@ -382,13 +418,12 @@
 </a>
 
 <script>
-  // Slider antes/depois
-  const ba = document.getElementById('ba');
-  ba.querySelector('input').addEventListener('input', e => {
-    const v = e.target.value;
-    ba.querySelector('.after').style.clipPath = `inset(0 0 0 ${v}%)`;
-    ba.querySelector('.handle').style.left = v + '%';
-  });
+  // Atual / Proposta (celular)
+  const telas = document.getElementById('telas');
+  telas.querySelectorAll('.troca button').forEach(b => b.addEventListener('click', () => {
+    telas.dataset.ver = b.dataset.alvo;
+    telas.querySelectorAll('.troca button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  }));
 
   // Calculadora
   const brl = n => n.toLocaleString('pt-BR', {style:'currency', currency:'BRL', maximumFractionDigits:0});
