@@ -511,12 +511,64 @@
     return `<div class="m-pdp" style="font-family:${fonte}system-ui,sans-serif">${corpo}</div>`;
   }
 
+  // Código de exemplo com os dados reais da página analisada (null = usar o modelo genérico)
+  function codigoPersonalizado(id, d) {
+    const p = d?.produto;
+    if (!p?.nome) return null;
+    const ia = d.iaExemplos || {};
+    const loja = p.loja || p.dominio || "Sua loja";
+    const temPreco = Number.isFinite(p.preco);
+    const nParc = !temPreco ? 0 : p.preco >= 300 ? 10 : p.preco >= 100 ? 6 : p.preco >= 50 ? 3 : 0;
+    const parcela = nParc ? `Em até ${nParc}x de ${real(p.preco / nParc)} sem juros.` : "";
+    const corta = (t, n) => (t.length > n ? t.slice(0, n - 1).trimEnd() + "…" : t);
+    switch (id) {
+      case "h1": {
+        const h1s = d.contexto?.h1s || [];
+        const sugerido = ia.titulo_h1 || p.nome;
+        let nota = "<!-- apenas um H1 por página -->";
+        // O H1 a manter é o do produto; os outros (logo, banner, nome da loja) viram <h2>
+        const norm = (x) => String(x).toLowerCase().replace(/\s+/g, " ").trim();
+        const ehProduto = (x) => { const a = norm(x), b = norm(p.nome); return a.length > 3 && (a.includes(b) || b.includes(a)) && a.length >= Math.min(b.length, 12); };
+        const outro = h1s.find((x) => !ehProduto(x)) || h1s[1];
+        if (h1s.length > 1) nota = `<!-- hoje a página tem ${h1s.length} H1. Mantenha só o do produto\n     e troque os outros por <h2>, ex.:\n     <h2>${corta(outro, 60)}</h2> -->`;
+        else if (h1s.length === 0) nota = "<!-- hoje a página não tem nenhum H1 -->";
+        return `<h1>${sugerido}</h1>\n${nota}`;
+      }
+      case "title": {
+        let t = `${p.nome} | ${loja}`;
+        if (t.length > 65) t = corta(p.nome, 65);
+        return `<title>${t}</title>\n<!-- ${t.length} caracteres (ideal: 30 a 65) -->`;
+      }
+      case "metadesc": {
+        const texto = ia.meta_description || corta(`${p.nome}. ${parcela} Compre na ${loja}.`.replace(/\s+/g, " "), 155);
+        return `<meta name="description"\n      content="${texto}">`;
+      }
+      case "schema": {
+        const dados = { "@context": "https://schema.org", "@type": "Product", name: p.nome };
+        if (p.imagem) dados.image = p.imagem;
+        if (p.marca) dados.brand = { "@type": "Brand", name: p.marca };
+        if (temPreco) dados.offers = { "@type": "Offer", price: p.preco.toFixed(2), priceCurrency: "BRL", availability: "https://schema.org/InStock" };
+        return `<script type="application/ld+json">\n${JSON.stringify(dados, null, 1)}\n<\/script>`;
+      }
+      case "alt": {
+        let arquivo = "foto-produto.webp";
+        try { arquivo = new URL(p.imagem).pathname.split("/").pop() || arquivo; } catch {}
+        return `<img src="${corta(arquivo, 40)}"\n     alt="${p.nome}, foto principal">`;
+      }
+      case "whatsapp":
+        return `<a href="https://wa.me/55SEUNUMERO?text=${encodeURIComponent(`Tenho uma dúvida sobre ${p.nome}`)}">\n  Tirar dúvida no WhatsApp\n</a>`;
+      default:
+        return null;
+    }
+  }
+
   const exemploHtml = (id, d) => {
     const ex = EXEMPLOS[id];
     if (!ex) return "";
     const mock = mockPdp(id, d);
     if (mock) {
-      return `<div class="exemplo"><small>Exemplo · aplicado à sua página</small>${mock}${ex.c ? `<code>${esc(ex.c)}</code>` : ""}</div>`;
+      const cod = codigoPersonalizado(id, d) ?? ex.c;
+      return `<div class="exemplo"><small>Exemplo · aplicado à sua página</small>${mock}${cod ? `<code>${esc(cod)}</code>` : ""}</div>`;
     }
     const img = COM_IMAGEM.has(id)
       ? `<a href="/diagnostico/exemplos/${id}.jpg" target="_blank" rel="noopener" title="Ampliar"><img class="ex-img" src="/diagnostico/exemplos/${id}.jpg" loading="lazy" alt="Exemplo aplicado numa loja fictícia"></a>`

@@ -150,6 +150,7 @@ export default async function handler(req, res) {
     contexto: {
       title: pagina.title,
       h1: pagina.h1s[0] || "",
+      h1s: pagina.h1s.slice(0, 5).map((x) => x.slice(0, 120)),
       metaDescription: pagina.metaDescription,
       texto: pagina.texto.slice(0, 12000),
       htmlAcessivel: pagina.palavras >= 80,
