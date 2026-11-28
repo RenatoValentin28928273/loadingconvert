@@ -37,7 +37,7 @@
   .scan input{flex:1;min-width:0;background:transparent;border:0;color:var(--txt);font:inherit;font-size:17px;padding:0 18px;outline:none}
   @media(max-width:640px){.scan{flex-direction:column;border-radius:22px}.scan input{padding:14px}}
   .bullets{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin-top:22px;color:var(--mut);font-size:15px}
-  .bullets span::before{content:"✓ ";color:var(--acc);font-weight:800}
+  .bullets span::before{content:"✓";margin-right:6px;color:var(--acc);font-weight:800}
   .erro{color:var(--red);margin-top:14px;min-height:22px}
 
   /* Carregando */
@@ -50,8 +50,9 @@
 
   /* Resultado */
   #resultado{display:none}
-  .topo{display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:start}
-  @media(max-width:760px){.topo{grid-template-columns:1fr}}
+  .topo{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start}
+  @media(max-width:760px){.topo{grid-template-columns:minmax(0,1fr)}}
+  @media(max-width:360px){.topo .card{padding:22px 18px}}
   .gauge{text-align:center}
   .gauge svg{width:200px;height:200px}
   .gauge .n{font-size:56px;font-weight:800;letter-spacing:-.04em}
@@ -77,7 +78,8 @@
   @media(max-width:640px){.passos{grid-template-columns:minmax(0,1fr)}}
   .passos small{display:block;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:4px}
   .passos > div > p{font-size:14.5px;color:#D8D6D0;line-height:1.5}
-  .info.inline{position:static;flex:none;margin-left:auto}
+  .info::after{content:"";position:absolute;inset:-11px}
+  .info.inline{position:relative;flex:none;margin-left:auto}
   .linha-info{display:flex;align-items:center;gap:10px}
   .leak-corpo{flex:1;min-width:0}
   .leak-corpo:has(.det:not([hidden])) .resumo-leak{display:none}
@@ -137,14 +139,16 @@
   .aviso{background:#2A2410;border:1px solid #5A4A10;color:#F5E3A0;border-radius:12px;padding:12px 16px;margin-top:16px;font-size:15px}
 
   /* Gate */
-  .gate{position:relative;margin-top:28px}
+  .gate{position:relative;margin-top:28px;display:grid}
+  .gate > *{grid-area:1/1}
   .blur{filter:blur(6px);pointer-events:none;user-select:none;opacity:.55;min-height:680px}
-  .gate form{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px}
+  .gate form{position:relative;display:flex;align-items:center;justify-content:center;padding:16px}
   .gate .box{background:var(--bg);border:1px solid var(--acc);border-radius:var(--r);padding:28px;max-width:460px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.6)}
   .field{margin-top:12px}
   .field input,.field select{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--txt);font:inherit;font-size:16px;padding:13px 14px;border-radius:12px}
   .consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mut);margin-top:12px}
-  .consent input{margin-top:3px;accent-color:var(--acc)}
+  .consent input{flex:none;width:20px;height:20px;margin-top:1px;accent-color:var(--acc)}
+  .consent{cursor:pointer;padding:4px 0}
 
   /* Relatório completo */
   #completo{display:none}
@@ -230,7 +234,7 @@
           <div class="field"><input id="email" type="email" placeholder="E-mail" required autocomplete="email"></div>
           <div class="field"><input id="whats" type="tel" placeholder="WhatsApp com DDD" required autocomplete="tel"></div>
           <div class="field"><select id="fat"><option value="">Faturamento mensal da loja</option><option>Até R$ 30 mil</option><option>R$ 30 mil a R$ 100 mil</option><option>R$ 100 mil a R$ 500 mil</option><option>Acima de R$ 500 mil</option></select></div>
-          <label class="consent"><input type="checkbox" id="consent" required> Aceito receber o relatório e ser contatado pela loadingconvert por e-mail e WhatsApp, conforme a <a href="/privacidade/" target="_blank" style="color:var(--acc)">Política de Privacidade</a>.</label>
+          <label class="consent"><input type="checkbox" id="consent" required><span>Aceito receber o relatório e ser contatado pela loadingconvert por e-mail e WhatsApp, conforme a <a href="/privacidade/" target="_blank" style="color:var(--acc)">Política de Privacidade</a>.</span></label>
           <button class="btn" id="btnLead" style="width:100%;margin-top:16px" type="submit">Ver meu plano completo</button>
           <p class="erro" id="erroLead"></p>
         </div>
@@ -257,7 +261,7 @@
     <h2>Quer que a gente corrija isso com você?</h2>
     <p class="muted" style="max-width:560px;margin:10px auto 26px">Na auditoria ao vivo de 30 minutos, a gente revisa sua página com você e monta o plano de execução. Sem compromisso.</p>
     <a class="btn" id="ctaWhats" target="_blank" rel="noopener" href="#">Agendar auditoria grátis →</a>
-    <p style="margin-top:16px"><a class="muted" href="#" id="novaAnalise">Analisar outra página</a></p>
+    <p style="margin-top:16px"><a class="muted" href="#" id="novaAnalise" style="display:inline-block;padding:12px 6px">Analisar outra página</a></p>
   </section>
 </main>
 
@@ -335,7 +339,7 @@
         </div>`).join("")
       : `<p class="muted">Não encontramos falhas graves nas checagens automáticas. A auditoria ao vivo encontra os ajustes finos.</p>`;
 
-    $("gate").style.display = "block";
+    $("gate").style.display = "grid";
     $("completo").style.display = "none";
     if (d.iaDisponivel === false) {
       $("gateTitulo").textContent = "Receba o diagnóstico completo";
