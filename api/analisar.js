@@ -95,7 +95,7 @@ export default async function handler(req, res) {
     metricas: {
       performance: lh?.categories?.performance?.score != null ? Math.round(lh.categories.performance.score * 100) : null,
       lcp: lcpMs == null ? null : `${virgula(lcpMs / 1000, 1)} s`,
-      cls: clsVal == null ? null : clsVal === 0 ? "0" : virgula(clsVal, clsVal < 0.01 ? 3 : 2),
+      cls: clsVal == null ? null : clsVal < 0.0005 ? "0" : virgula(clsVal, clsVal < 0.01 ? 3 : 2),
       tbt: tbtMs == null ? null : `${Math.round(tbtMs).toLocaleString("pt-BR")} ms`,
       peso: bytes == null ? null : bytes >= 1_000_000 ? `${virgula(bytes / 1_048_576, 1)} MB` : `${Math.round(bytes / 1024)} KB`,
     },
