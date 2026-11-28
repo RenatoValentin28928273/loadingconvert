@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CRM | loadingconvert</title>
+<link rel="icon" href="/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0E0E10;--bg2:#16161A;--bg3:#1E1E23;--line:#26262C;--txt:#F5F3EE;--mut:#A3A19B;--acc:#C6F432;--ink:#0E0E10;--red:#FF6B5A;--yel:#F5C451;--r:14px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--txt);font-family:'Inter Tight',system-ui,sans-serif;font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+  button,input,select,textarea{font:inherit;color:inherit}
+  .btn{background:var(--acc);color:var(--ink);font-weight:800;border:0;border-radius:999px;padding:10px 18px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+  .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+  .btn.danger{background:transparent;color:var(--red);border:1px solid #4A2622}
+  .muted{color:var(--mut)}
+  input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+  textarea{min-height:80px;resize:vertical}
+
+  /* Login */
+  #login{display:none;min-height:100%;align-items:center;justify-content:center;padding:24px}
+  #login form{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:32px;width:100%;max-width:360px;display:grid;gap:14px}
+  #login img{height:26px;margin-bottom:6px}
+  .erro{color:var(--red);min-height:20px;font-size:14px}
+
+  /* App */
+  #app{display:none;min-height:100%;flex-direction:column}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(14,14,16,.92);backdrop-filter:blur(8px);z-index:5}
+  header img{height:24px}
+  header .acoes{display:flex;gap:10px;align-items:center}
+  #busca{width:240px}
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:18px 22px 4px}
+  @media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}#busca{width:140px}}
+  .kpi{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+  .kpi b{display:block;font-size:26px;font-weight:800;letter-spacing:-.03em}
+  .kpi span{font-size:13px;color:var(--mut)}
+
+  /* Kanban */
+  .board{flex:1;display:grid;grid-template-columns:repeat(6,minmax(240px,1fr));gap:12px;padding:16px 22px 28px;overflow-x:auto}
+  .col{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;min-height:300px}
+  .col.over{border-color:var(--acc)}
+  .col h3{display:flex;justify-content:space-between;align-items:center;font-size:14px;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .col h3 i{font-style:normal;color:var(--mut);font-weight:500}
+  .col h3 .dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:8px}
+  .cards{padding:10px;display:grid;gap:8px;align-content:start;flex:1}
+  .card{background:var(--bg3);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;user-select:none}
+  .card:hover{border-color:#3A3A42}
+  .card.drag{opacity:.4}
+  .card .top{display:flex;justify-content:space-between;gap:8px;align-items:start}
+  .card .nome{font-weight:700}
+  .card .loja{font-size:13px;color:var(--mut);word-break:break-all;margin-top:2px}
+  .card .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:12px}
+  .pill{padding:2px 8px;border-radius:99px;background:#2A2A30;color:var(--mut)}
+  .nota{font-weight:800;font-size:13px;padding:2px 8px;border-radius:8px;color:var(--ink)}
+  .vazio{color:var(--mut);font-size:13px;text-align:center;padding:16px 6px}
+
+  /* Ficha */
+  #ficha{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;justify-content:flex-end;z-index:10}
+  #ficha .painel{width:min(640px,100%);height:100%;overflow-y:auto;background:var(--bg);border-left:1px solid var(--line);padding:24px}
+  .fh{display:flex;justify-content:space-between;align-items:start;gap:12px}
+  .fh h2{font-size:26px;font-weight:800;letter-spacing:-.03em}
+  .x{background:none;border:0;color:var(--mut);font-size:26px;cursor:pointer;line-height:1}
+  .sec{border-top:1px solid var(--line);margin-top:20px;padding-top:18px}
+  .sec h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .dados div{font-size:14px}.dados span{color:var(--mut);display:block;font-size:12px}
+  .barra{display:flex;justify-content:space-between;font-size:14px;margin-top:8px}
+  .bar{height:7px;border-radius:99px;background:#2A2A30;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%}
+  .shot{max-width:180px;border-radius:16px;border:5px solid #2A2A30;display:block}
+  .linha{display:flex;gap:10px;align-items:flex-start;margin-top:8px}
+  .prio{border-left:3px solid var(--acc);padding-left:12px;margin-top:12px}
+  .prio p{color:var(--mut);font-size:14px;margin-top:3px}
+  .nota-item{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;white-space:pre-wrap}
+  .nota-item small{display:block;color:var(--mut);font-size:12px;margin-bottom:3px}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--acc);color:var(--ink);font-weight:700;padding:10px 18px;border-radius:999px;display:none;z-index:20}
+</style>
+</head>
+<body>
+
+<div id="login" style="display:flex">
+  <form id="formLogin">
+    <img src="/logo.svg" alt="loadingconvert">
+    <h2 style="font-size:22px">CRM</h2>
+    <input id="senha" type="password" placeholder="Senha" autocomplete="current-password" required>
+    <button class="btn" type="submit" style="justify-content:center">Entrar</button>
+    <p class="erro" id="erroLogin"></p>
+  </form>
+</div>
+
+<div id="app">
+  <header>
+    <img src="/logo.svg" alt="loadingconvert">
+    <div class="acoes">
+      <input id="busca" placeholder="Buscar nome, e-mail ou loja">
+      <button class="btn ghost" id="btnAtualizar" title="Atualizar">↻</button>
+      <button class="btn ghost" id="btnSair">Sair</button>
+    </div>
+  </header>
+  <div class="kpis" id="kpis"></div>
+  <div class="board" id="board"></div>
+</div>
+
+<div id="ficha"><div class="painel" id="painel"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const COLUNAS = [
+  { id: "novo", nome: "Novo", cor: "#C6F432" },
+  { id: "contatado", nome: "Contatado", cor: "#7CC4FA" },
+  { id: "auditoria", nome: "Auditoria marcada", cor: "#B49CFF" },
+  { id: "proposta", nome: "Proposta enviada", cor: "#F5C451" },
+  { id: "cliente", nome: "Cliente", cor: "#4ADE80" },
+  { id: "perdido", nome: "Perdido", cor: "#FF6B5A" },
+];
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const brl = (v) => (v == null ? "–" : Number(v).toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 }));
+const corNota = (n) => (n == null ? "#4A4A52" : n >= 75 ? "#C6F432" : n >= 50 ? "#F5C451" : "#FF6B5A");
+const dominio = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u || ""; } };
+const quando = (d) => {
+  const s = (Date.now() - new Date(d)) / 1000;
+  if (s < 3600) return `há ${Math.max(1, Math.round(s / 60))} min`;
+  if (s < 86400) return `há ${Math.round(s / 3600)} h`;
+  if (s < 86400 * 30) return `há ${Math.round(s / 86400)} d`;
+  return new Date(d).toLocaleDateString("pt-BR");
+};
+const dataHora = (d) => new Date(d).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
+let leads = [];
+
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(t._h); t._h = setTimeout(() => (t.style.display = "none"), 2200); }
+
+async function api(url, opts = {}) {
+  const r = await fetch(url, { ...opts, headers: { "Content-Type": "application/json" }, credentials: "same-origin" });
+  const data = await r.json().catch(() => ({}));
+  if (r.status === 401) { mostrarLogin(); throw new Error("Sessão expirada"); }
+  if (!r.ok) throw new Error(data.erro || "Erro");
+  return data;
+}
+
+function mostrarLogin() { $("app").style.display = "none"; $("login").style.display = "flex"; $("senha").focus(); }
+function mostrarApp() { $("login").style.display = "none"; $("app").style.display = "flex"; carregar(); }
+
+$("formLogin").addEventListener("submit", async (e) => {
+  e.preventDefault(); $("erroLogin").textContent = "";
+  try {
+    const r = await fetch("/api/crm/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ senha: $("senha").value }) });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.erro);
+    $("senha").value = ""; mostrarApp();
+  } catch (err) { $("erroLogin").textContent = err.message; }
+});
+$("btnSair").addEventListener("click", async () => { await fetch("/api/crm/login", { method: "DELETE" }); mostrarLogin(); });
+$("btnAtualizar").addEventListener("click", () => carregar());
+$("busca").addEventListener("input", () => render());
+
+async function carregar() {
+  try { leads = (await api("/api/crm/leads")).leads; render(); }
+  catch (err) { if (err.message !== "Sessão expirada") toast(err.message); }
+}
+
+function render() {
+  const q = $("busca").value.trim().toLowerCase();
+  const lista = q ? leads.filter((l) => [l.nome, l.email, l.url, l.whatsapp].join(" ").toLowerCase().includes(q)) : leads;
+
+  const semana = leads.filter((l) => Date.now() - new Date(l.criado_em) < 7 * 86400000).length;
+  const clientes = leads.filter((l) => l.status === "cliente");
+  const fechados = clientes.length + leads.filter((l) => l.status === "perdido").length;
+  const abertas = leads.filter((l) => l.status === "proposta").reduce((s, l) => s + Number(l.valor || 0), 0);
+  const ganho = clientes.reduce((s, l) => s + Number(l.valor || 0), 0);
+  $("kpis").innerHTML = [
+    [semana, "Leads nos últimos 7 dias"],
+    [leads.length, "Leads no total"],
+    [fechados ? Math.round((clientes.length / fechados) * 100) + "%" : "–", "Taxa de fechamento"],
+    [brl(abertas), "Em propostas abertas"],
+    [brl(ganho), "Fechado com clientes"],
+  ].map(([v, k]) => `<div class="kpi"><b>${v}</b><span>${k}</span></div>`).join("");
+
+  $("board").innerHTML = COLUNAS.map((c) => {
+    const itens = lista.filter((l) => l.status === c.id);
+    const soma = itens.reduce((s, l) => s + Number(l.valor || 0), 0);
+    return `<section class="col" data-status="${c.id}">
+      <h3><span><span class="dot" style="background:${c.cor}"></span>${c.nome}</span><i>${itens.length}${soma ? " · " + brl(soma) : ""}</i></h3>
+      <div class="cards">${itens.map(cardHtml).join("") || `<p class="vazio">Arraste um card para cá</p>`}</div></section>`;
+  }).join("");
+
+  document.querySelectorAll(".card").forEach((el) => {
+    el.addEventListener("click", () => abrirFicha(el.dataset.id));
+    el.addEventListener("dragstart", (e) => { e.dataTransfer.setData("text/plain", el.dataset.id); el.classList.add("drag"); });
+    el.addEventListener("dragend", () => el.classList.remove("drag"));
+  });
+  document.querySelectorAll(".col").forEach((col) => {
+    col.addEventListener("dragover", (e) => { e.preventDefault(); col.classList.add("over"); });
+    col.addEventListener("dragleave", () => col.classList.remove("over"));
+    col.addEventListener("drop", (e) => { e.preventDefault(); col.classList.remove("over"); mudarStatus(Number(e.dataTransfer.getData("text/plain")), col.dataset.status); });
+  });
+}
+
+function cardHtml(l) {
+  return `<article class="card" draggable="true" data-id="${l.id}">
+    <div class="top"><div><div class="nome">${esc(l.nome)}</div><div class="loja">${esc(dominio(l.url))}</div></div>
+    <span class="nota" style="background:${corNota(l.nota)}">${l.nota ?? "–"}</span></div>
+    <div class="meta"><span class="pill">${quando(l.criado_em)}</span>${l.faturamento ? `<span class="pill">${esc(l.faturamento)}</span>` : ""}${l.valor ? `<span class="pill" style="color:var(--acc)">${brl(l.valor)}</span>` : ""}${l.qtd_notas ? `<span class="pill">✎ ${l.qtd_notas}</span>` : ""}</div>
+  </article>`;
+}
+
+async function mudarStatus(id, status) {
+  const l = leads.find((x) => x.id === id);
+  if (!l || l.status === status) return;
+  const antes = l.status; l.status = status; render();
+  try { await api("/api/crm/lead", { method: "PATCH", body: JSON.stringify({ id, status }) }); l.qtd_notas++; render(); toast("Movido para " + COLUNAS.find((c) => c.id === status).nome); }
+  catch (err) { l.status = antes; render(); toast(err.message); }
+}
+
+function linkWhats(l) {
+  let n = String(l.whatsapp || "").replace(/\D/g, "");
+  if (n.length <= 11) n = "55" + n;
+  const top = (l.top3 || "").split(" | ")[0];
+  const msg = `Oi, ${String(l.nome).split(" ")[0]}! Aqui é da loadingconvert. Vi o diagnóstico da ${dominio(l.url)}: nota ${l.nota ?? "-"}/100.` +
+    (top ? ` O ponto que mais chamou atenção foi: ${top.toLowerCase()}.` : "") + ` Posso te mostrar em 30 minutos como resolver?`;
+  return `https://wa.me/${n}?text=${encodeURIComponent(msg)}`;
+}
+
+async function abrirFicha(id) {
+  $("ficha").style.display = "flex";
+  $("painel").innerHTML = `<p class="muted">Carregando…</p>`;
+  try {
+    const { lead: l, notas } = await api(`/api/crm/lead?id=${id}`);
+    const a = l.analise || {};
+    const ia = l.ia;
+    $("painel").innerHTML = `
+      <div class="fh"><div><h2>${esc(l.nome)}</h2><p class="muted">${esc(dominio(l.url))} · entrou ${dataHora(l.criado_em)}</p></div><button class="x" id="fechar">×</button></div>
+      <div class="linha" style="margin-top:16px;flex-wrap:wrap">
+        <a class="btn" target="_blank" rel="noopener" href="${linkWhats(l)}">Chamar no WhatsApp</a>
+        <a class="btn ghost" href="mailto:${esc(l.email)}">E-mail</a>
+        ${l.url ? `<a class="btn ghost" target="_blank" rel="noopener" href="${esc(l.url)}">Abrir loja ↗</a>` : ""}
+      </div>
+
+      <div class="sec"><h4>Negócio</h4>
+        <div class="grid2">
+          <label><span class="muted" style="font-size:12px">Etapa</span><select id="fStatus">${COLUNAS.map((c) => `<option value="${c.id}" ${c.id === l.status ? "selected" : ""}>${c.nome}</option>`).join("")}</select></label>
+          <label><span class="muted" style="font-size:12px">Valor da proposta (R$)</span><input id="fValor" inputmode="decimal" placeholder="4997" value="${l.valor != null ? Number(l.valor).toLocaleString("pt-BR") : ""}"></label>
+        </div>
+        <div class="grid2 dados" style="margin-top:14px">
+          <div><span>E-mail</span>${esc(l.email)}</div><div><span>WhatsApp</span>${esc(l.whatsapp)}</div>
+          <div><span>Faturamento</span>${esc(l.faturamento || "–")}</div><div><span>Página analisada</span><span style="color:var(--txt);word-break:break-all">${esc(l.url)}</span></div>
+        </div>
+      </div>
+
+      <div class="sec"><h4>Anotações</h4>
+        <textarea id="fNota" placeholder="Ex.: liguei, pediu proposta para 2 páginas. Retornar sexta."></textarea>
+        <button class="btn" id="btnNota" style="margin-top:8px">Adicionar anotação</button>
+        <div id="listaNotas">${notas.map(notaHtml).join("") || `<p class="muted" style="margin-top:8px">Nenhuma anotação ainda.</p>`}</div>
+      </div>
+
+      <div class="sec"><h4>Diagnóstico · nota ${l.nota ?? "–"}</h4>
+        <div class="linha">
+          ${a.screenshot ? `<img class="shot" src="${a.screenshot}" alt="Print no celular">` : ""}
+          <div style="flex:1">${["velocidade", "oferta", "confianca", "entrega", "conteudo", "mobile"].map((k) => (a.categorias || {})[k]).filter(Boolean).map((c) => `
+            <div class="barra"><span>${esc(c.nome)}</span><b style="color:${corNota(c.nota)}">${c.nota ?? "n/v"}</b></div>
+            <div class="bar"><i style="width:${c.nota ?? 0}%;background:${corNota(c.nota)}"></i></div>`).join("")}
+          </div>
+        </div>
+        ${(a.top3 || []).length ? `<p style="margin-top:14px;font-weight:700">Maiores vazamentos</p>${a.top3.map((t, i) => `<p class="muted" style="font-size:14px;margin-top:4px">${i + 1}. ${esc(t.label)}</p>`).join("")}` : ""}
+        ${a.checks ? `<details style="margin-top:12px"><summary class="muted" style="cursor:pointer">Ver os ${a.checks.length} pontos</summary>${a.checks.map((k) => `<p style="font-size:14px;margin-top:4px"><span style="color:${k.ok === true ? "var(--acc)" : k.ok === false ? "var(--red)" : "var(--mut)"}">${k.ok === true ? "✓" : k.ok === false ? "✕" : "?"}</span> ${esc(k.label)}</p>`).join("")}</details>` : ""}
+      </div>
+
+      ${ia ? `<div class="sec"><h4>Plano gerado pela IA</h4><p class="muted">${esc(ia.resumo)}</p>
+        ${ia.prioridades.map((p, i) => `<div class="prio"><b>${i + 1}. ${esc(p.titulo)}</b> <span class="pill">impacto ${esc(p.impacto)}</span><p>${esc(p.problema)}</p><p><b style="color:var(--txt)">Como corrigir:</b> ${esc(p.como_corrigir)}</p></div>`).join("")}
+        <p style="margin-top:12px"><span class="muted">Título sugerido:</span> “${esc(ia.titulo_sugerido)}”</p></div>` : ""}
+
+      <div class="sec"><button class="btn danger" id="btnApagar">Apagar lead</button></div>`;
+
+    $("fechar").onclick = fecharFicha;
+    $("fStatus").onchange = async (e) => { await mudarStatus(l.id, e.target.value); abrirFicha(l.id); };
+    $("fValor").onchange = async (e) => {
+      try { const r = await api("/api/crm/lead", { method: "PATCH", body: JSON.stringify({ id: l.id, valor: e.target.value }) });
+        const x = leads.find((y) => y.id === l.id); if (x) x.valor = r.lead.valor; render(); toast("Valor salvo"); }
+      catch (err) { toast(err.message); }
+    };
+    $("btnNota").onclick = async () => {
+      const texto = $("fNota").value.trim(); if (!texto) return;
+      try { const { nota } = await api("/api/crm/lead", { method: "POST", body: JSON.stringify({ id: l.id, texto }) });
+        $("fNota").value = ""; const lista = $("listaNotas"); if (!notas.length) lista.innerHTML = ""; notas.unshift(nota); lista.insertAdjacentHTML("afterbegin", notaHtml(nota));
+        const x = leads.find((y) => y.id === l.id); if (x) { x.qtd_notas++; render(); } }
+      catch (err) { toast(err.message); }
+    };
+    $("btnApagar").onclick = async () => {
+      const ok = prompt(`Para apagar ${l.nome} e todas as anotações (não dá para desfazer), digite APAGAR:`);
+      if (ok !== "APAGAR") return;
+      try { await api(`/api/crm/lead?id=${l.id}`, { method: "DELETE" }); leads = leads.filter((x) => x.id !== l.id); fecharFicha(); render(); toast("Lead apagado"); }
+      catch (err) { toast(err.message); }
+    };
+  } catch (err) { $("painel").innerHTML = `<p class="erro">${esc(err.message)}</p>`; }
+}
+
+const notaHtml = (n) => `<div class="nota-item"><small>${dataHora(n.criado_em)}</small>${esc(n.texto)}</div>`;
+function fecharFicha() { $("ficha").style.display = "none"; }
+$("ficha").addEventListener("click", (e) => { if (e.target.id === "ficha") fecharFicha(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") fecharFicha(); });
+
+fetch("/api/crm/login").then((r) => r.json()).then((d) => (d.logado ? mostrarApp() : mostrarLogin())).catch(mostrarLogin);
+</script>
+</body>
+</html>

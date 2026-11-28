@@ -1,6 +1,36 @@
 // POST /api/relatorio  { lead: {nome, email, whatsapp, faturamento, consentimento}, analise: <resposta de /api/analisar> }
 // Registra o lead e gera o plano de ajustes com Claude. Só roda depois do cadastro.
 import Anthropic from "@anthropic-ai/sdk";
+import { sql, temBanco, garantirTabelas } from "../lib/db.js";
+
+// Salva o lead no CRM (Neon). Devolve o id ou null.
+async function salvarNoCrm(lead, analise) {
+  if (!temBanco) return null;
+  try {
+    await garantirTabelas();
+    const { checks, categorias, metricas, screenshot, top3, nota, url, analisadoEm, contexto } = analise;
+    const resumo = { checks, categorias, metricas, screenshot, top3, nota, url, analisadoEm, contexto };
+    const [row] = await sql`
+      INSERT INTO leads (nome, email, whatsapp, faturamento, url, nota, top3, analise)
+      VALUES (${String(lead.nome).trim()}, ${String(lead.email).trim()}, ${String(lead.whatsapp).trim()},
+              ${lead.faturamento || null}, ${url}, ${Number.isFinite(nota) ? nota : null},
+              ${(top3 || []).map((t) => t.label).join(" | ")}, ${JSON.stringify(resumo)}::jsonb)
+      RETURNING id`;
+    return row.id;
+  } catch (e) {
+    console.error("[crm] falha ao salvar lead:", e.message);
+    return null;
+  }
+}
+
+async function salvarIa(id, ia) {
+  if (!temBanco || !id || !ia) return;
+  try {
+    await sql`UPDATE leads SET ia = ${JSON.stringify(ia)}::jsonb, atualizado_em = now() WHERE id = ${id}`;
+  } catch (e) {
+    console.error("[crm] falha ao salvar IA:", e.message);
+  }
+}
 
 const SCHEMA = {
   type: "object",
@@ -51,7 +81,7 @@ async function registrarLead(lead, analise) {
     top3: (analise.top3 || []).map((t) => t.label).join(" | "),
   };
   if (!process.env.LEAD_WEBHOOK_URL) {
-    console.log("[lead] LEAD_WEBHOOK_URL não configurado; lead não enviado", { url: payload.url, nota: payload.nota });
+    if (!temBanco) console.log("[lead] sem banco e sem LEAD_WEBHOOK_URL; lead só neste log", { url: payload.url, nota: payload.nota });
     return;
   }
   try {
@@ -82,7 +112,7 @@ export default async function handler(req, res) {
   if (erroLead) return res.status(400).json({ erro: erroLead });
   if (!analise?.url || !Array.isArray(analise.checks)) return res.status(400).json({ erro: "Rode o diagnóstico primeiro." });
 
-  await registrarLead(lead, analise);
+  const [leadId] = await Promise.all([salvarNoCrm(lead, analise), registrarLead(lead, analise)]);
 
   if (!process.env.ANTHROPIC_API_KEY) {
     return res.status(200).json({
@@ -132,6 +162,7 @@ ${(ctx.texto || "").slice(0, 12000)}`;
     }
     const bloco = response.content.find((b) => b.type === "text");
     const ia = bloco ? JSON.parse(bloco.text) : null;
+    await salvarIa(leadId, ia);
     return res.status(200).json({ ia });
   } catch (error) {
     if (error instanceof Anthropic.RateLimitError) console.error("[ia] limite de requisições");
