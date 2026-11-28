@@ -4,6 +4,10 @@ import Anthropic from "@anthropic-ai/sdk";
 import { sql, temBanco, garantirTabelas } from "../lib/db.js";
 import { sanitizarAnalise } from "../lib/sanitizar.js";
 import { permitir } from "../lib/limite.js";
+import { ITENS } from "../lib/checklist.js";
+import { carregarItens } from "../lib/checklistDb.js";
+import { aplicarAvaliacoesIa } from "../lib/motor.js";
+import { pontuar } from "../lib/checks.js";
 import { autenticado } from "../lib/auth.js";
 
 // Salva o lead no CRM (Neon). Devolve o id ou null.
@@ -26,10 +30,17 @@ async function salvarNoCrm(lead, analise) {
   }
 }
 
-async function salvarIa(id, ia) {
+async function salvarIa(id, ia, atualizacao) {
   if (!temBanco || !id || !ia) return;
   try {
-    await sql`UPDATE leads SET ia = ${JSON.stringify(ia)}::jsonb, atualizado_em = now() WHERE id = ${id}`;
+    if (atualizacao) {
+      await sql`UPDATE leads SET ia = ${JSON.stringify(ia)}::jsonb,
+        nota = ${atualizacao.nota},
+        analise = analise || ${JSON.stringify({ checks: atualizacao.checks, categorias: atualizacao.categorias, nota: atualizacao.nota })}::jsonb,
+        atualizado_em = now() WHERE id = ${id}`;
+    } else {
+      await sql`UPDATE leads SET ia = ${JSON.stringify(ia)}::jsonb, atualizado_em = now() WHERE id = ${id}`;
+    }
   } catch (e) {
     console.error("[crm] falha ao salvar IA:", e.message);
   }
@@ -38,8 +49,22 @@ async function salvarIa(id, ia) {
 const SCHEMA = {
   type: "object",
   additionalProperties: false,
-  required: ["resumo", "pontos_fortes", "prioridades", "titulo_sugerido", "proximo_passo", "exemplos"],
+  required: ["resumo", "pontos_fortes", "prioridades", "titulo_sugerido", "proximo_passo", "exemplos", "avaliacoes_itens"],
   properties: {
+    avaliacoes_itens: {
+      type: "array",
+      description: "Uma avaliação para CADA item da lista 'Itens para avaliar', na mesma ordem.",
+      items: {
+        type: "object",
+        additionalProperties: false,
+        required: ["id", "resultado", "evidencia"],
+        properties: {
+          id: { type: "string", enum: ITENS.filter((i) => i.tipo === "ia").map((i) => i.id) },
+          resultado: { type: "string", enum: ["ok", "falha", "incerto"], description: "incerto quando o print e o texto não permitem afirmar." },
+          evidencia: { type: "string", description: "Uma frase dizendo o que você viu na página que justifica o resultado." },
+        },
+      },
+    },
     resumo: { type: "string", description: "2 a 3 frases sobre o estado da página e o maior gargalo." },
     pontos_fortes: { type: "array", items: { type: "string" }, description: "Até 3 coisas que a página já faz bem." },
     prioridades: {
@@ -157,8 +182,13 @@ export default async function handler(req, res) {
   }
 
   const checksTxt = analise.checks
+    .filter((k) => k.tipo === "auto")
     .map((k) => `- [${k.ok === true ? "OK" : k.ok === false ? "FALHOU" : "NÃO VERIFICADO"}] (${k.cat}) ${k.label}`)
-    .join("\n");
+    .join(String.fromCharCode(10));
+  // Itens de IA vêm do banco no servidor (nunca do navegador)
+  const idsIa = new Set(ITENS.filter((it) => it.tipo === "ia").map((it) => it.id));
+  const itensIa = (await carregarItens()).filter((it) => it.tipo === "ia" && idsIa.has(it.id));
+  const itensIaTxt = itensIa.map((it) => `- ${it.id}: ${it.criterio}`).join(String.fromCharCode(10));
   const ctx = analise.contexto || {};
   const pr = analise.produto;
   const texto = `URL: ${analise.url}
@@ -172,6 +202,9 @@ HTML legível pela análise: ${ctx.htmlAcessivel ? "sim" : "não (página render
 
 Checagens automáticas:
 ${checksTxt}
+
+Itens para avaliar (responda em avaliacoes_itens; o print mostra só a primeira tela do celular, use também o texto):
+${itensIaTxt}
 
 Texto extraído da página:
 ${(ctx.texto || "").slice(0, 12000)}`;
@@ -199,8 +232,14 @@ ${(ctx.texto || "").slice(0, 12000)}`;
     }
     const bloco = response.content.find((b) => b.type === "text");
     const ia = bloco ? JSON.parse(bloco.text) : null;
-    await salvarIa(leadId, ia);
-    return res.status(200).json({ ia });
+    let atualizacao = null;
+    if (ia?.avaliacoes_itens?.length) {
+      const checks = aplicarAvaliacoesIa(analise.checks, ia.avaliacoes_itens);
+      const { geral, categorias, vazamentos } = pontuar(checks);
+      atualizacao = { checks, categorias, nota: geral, top3: vazamentos.slice(0, 3).map(({ id, label, dica, cat, problema, evidencia }) => ({ id, label, dica, cat, problema, evidencia })) };
+    }
+    await salvarIa(leadId, ia, atualizacao);
+    return res.status(200).json({ ia, atualizacao });
   } catch (error) {
     if (error instanceof Anthropic.RateLimitError) console.error("[ia] limite de requisições");
     else if (error instanceof Anthropic.AuthenticationError) console.error("[ia] ANTHROPIC_API_KEY inválida ou ausente");

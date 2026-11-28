@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Checklist | CRM loadingconvert</title>
+<link rel="icon" href="/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0E0E10;--bg2:#16161A;--line:#26262C;--txt:#F5F3EE;--mut:#A3A19B;--acc:#C6F432;--ink:#0E0E10;--red:#FF6B5A}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:'Inter Tight',system-ui,sans-serif;font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+  button,input,select,textarea{font:inherit;color:inherit}
+  .btn{background:var(--acc);color:var(--ink);font-weight:800;border:0;border-radius:999px;padding:9px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+  .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+  .muted{color:var(--mut)}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(14,14,16,.95);z-index:5}
+  header img{height:24px;display:block}
+  .wrap{max-width:980px;margin:0 auto;padding:26px 22px 80px}
+  h1{font-size:30px;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
+  .filtros{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+  input,select,textarea{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%}
+  .filtros input{flex:1;min-width:200px}.filtros select{width:auto}
+  textarea{min-height:66px;resize:vertical}
+  h2{font-size:17px;font-weight:800;margin:28px 0 8px;display:flex;justify-content:space-between;gap:10px}
+  h2 span{color:var(--mut);font-weight:500;font-size:13px}
+  details{border-top:1px solid var(--line)}
+  summary{display:flex;align-items:center;gap:12px;padding:12px 2px;cursor:pointer;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary .t{flex:1;min-width:0}
+  .off summary .t{color:var(--mut);text-decoration:line-through}
+  .pill{font-size:12px;padding:2px 9px;border-radius:99px;background:#26262C;color:var(--mut);white-space:nowrap}
+  .pill.ia{background:#2A2440;color:#CDBBFF}.pill.auto{background:#1F2A10;color:var(--acc)}.pill.ed{background:#3A2F0A;color:#F5E3A0}
+  .form{display:grid;gap:12px;padding:4px 2px 20px}
+  .form label{display:grid;gap:4px}.form label>span{font-size:12.5px;color:var(--mut)}
+  .linha{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .linha select{width:90px}
+  input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc);flex:none}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--acc);color:var(--ink);font-weight:700;padding:10px 18px;border-radius:999px;z-index:20}
+  .toast[hidden]{display:none}
+</style>
+</head>
+<body>
+<header><a href="/crm/"><img src="/logo.svg" alt="loadingconvert"></a><a class="btn ghost" href="/crm/">← Leads</a></header>
+<div class="wrap">
+  <h1>Checklist do diagnóstico</h1>
+  <p class="muted" id="resumo" style="margin-top:6px">Carregando…</p>
+  <div class="filtros">
+    <input id="busca" placeholder="Buscar item" aria-label="Buscar item">
+    <select id="fTipo" aria-label="Tipo"><option value="">Todos os tipos</option><option value="auto">Automático</option><option value="ia">IA</option><option value="manual">Manual</option></select>
+    <select id="fAtivo" aria-label="Situação"><option value="">Ativos e inativos</option><option value="1">Só ativos</option><option value="0">Só inativos</option></select>
+  </div>
+  <div id="lista"></div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="/crm/checklist/app.js"></script>
+</body>
+</html>

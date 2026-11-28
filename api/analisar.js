@@ -5,6 +5,9 @@ import { extrairPagina, rodarChecks, pontuar } from "../lib/checks.js";
 import { permitir } from "../lib/limite.js";
 import { autenticado } from "../lib/auth.js";
 import { extrairProduto } from "../lib/produto.js";
+import { regrasExtras } from "../lib/regras.js";
+import { carregarItens } from "../lib/checklistDb.js";
+import { montarChecks } from "../lib/motor.js";
 
 const UA =
   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1";
@@ -73,7 +76,17 @@ export default async function handler(req, res) {
   }
 
   const pagina = extrairPagina(html);
-  const checks = rodarChecks(pagina, psi, finalUrl || url);
+  const urlFinal = finalUrl || url;
+  const iaDisponivel = !!process.env.ANTHROPIC_API_KEY;
+
+  // Regras automáticas (originais + novas) → resultado por id
+  const resultados = Object.fromEntries(rodarChecks(pagina, psi, urlFinal).map((k) => [k.id, { ok: k.ok, evidencia: k.evidencia }]));
+  const produto = extrairProduto(html, pagina.texto, urlFinal);
+  Object.assign(resultados, regrasExtras({ pagina, html, psi, url: urlFinal, produto }));
+
+  // Itens ativos do checklist (banco) cruzados com os resultados
+  const itens = await carregarItens();
+  const checks = montarChecks(itens, resultados, { iaDisponivel });
   const { geral, categorias, vazamentos } = pontuar(checks);
   const lh = psi?.lighthouseResult;
   const num = (id) => {
@@ -129,7 +142,7 @@ export default async function handler(req, res) {
   return res.status(200).json({
     url: finalUrl || url,
     analisadoEm: new Date().toISOString(),
-    iaDisponivel: !!process.env.ANTHROPIC_API_KEY,
+    iaDisponivel,
     nota: geral,
     categorias,
     top3: vazamentos.slice(0, 3).map(({ id, label, dica, cat, problema, evidencia }) => ({ id, label, dica, cat, problema, evidencia })),
@@ -145,7 +158,7 @@ export default async function handler(req, res) {
     metricasNum: { lcpMs, cls: clsVal, tbtMs, bytes },
     screenshot: lh?.audits?.["final-screenshot"]?.details?.data || null,
     prints,
-    produto: extrairProduto(html, pagina.texto, finalUrl || url),
+    produto,
     // Material para o relatório com IA (enviado de volta em /api/relatorio)
     contexto: {
       title: pagina.title,

@@ -152,7 +152,7 @@ async function abrirFicha(id) {
       <div class="sec"><h4>Diagnóstico · nota ${l.nota ?? "–"}</h4>
         <div class="linha">
           ${printSeguro(a.screenshot) ? `<img class="shot" src="${printSeguro(a.screenshot)}" alt="Print no celular">` : ""}
-          <div style="flex:1">${["velocidade", "oferta", "confianca", "entrega", "conteudo", "mobile"].map((k) => (a.categorias || {})[k]).filter(Boolean).map((c) => `
+          <div style="flex:1">${["velocidade", "primeira_dobra", "oferta", "compra", "confianca", "prova", "entrega", "conteudo", "midia", "mobile", "duvidas", "seo", "medicao"].map((k) => (a.categorias || {})[k]).filter((c) => c && c.nota !== null).map((c) => `
             <div class="barra"><span>${esc(c.nome)}</span><b style="color:${corNota(c.nota)}">${Number.isFinite(c.nota) ? c.nota : "n/v"}</b></div>
             <div class="bar"><i style="width:${Number(c.nota) || 0}%;background:${corNota(c.nota)}"></i></div>`).join("")}
           </div>
