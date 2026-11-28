@@ -8,7 +8,7 @@
 | 4 Anatomia | carrossel 8 | 18158625244531297 |
 | 5 Manifesto | imagem | 18161144755567119 |
 | 6 Carrinho abandonado | imagem | 18111283154338046 |
-| 7 Comparativo | imagem | 18057462005810491 |
+| 7 Comparativo | imagem | ~~18057462005810491~~ excluído e republicado em 28/11/2026 |
 | 8 Auditoria em 60s | carrossel 6 | 18121424237098983 |
 | 9 Oferta (fixar) | imagem | 18078812375752200 |
 
@@ -38,5 +38,5 @@
 |---|---|
 | 2 | https://www.instagram.com/p/DgSl1UJgjDM/ |
 | 5 | https://www.instagram.com/p/DgSmCZTjYdM/ |
-| 7 | https://www.instagram.com/p/DgSmHhZjCiQ/ (arte antiga no ar; nova em `out/post-07-v2.jpg`) |
+| 7 (republicado com `out/post-07-v2.jpg`) | https://www.instagram.com/p/DgTFX89G_nt/ |
 | 10 | https://www.instagram.com/p/DgSm47ZgrhI/ |
