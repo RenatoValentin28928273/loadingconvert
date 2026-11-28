@@ -257,6 +257,14 @@
   .plan .price{font-size:40px;font-weight:800;letter-spacing:-.03em;margin:16px 0 4px}
   .plan .price small{font-size:16px;font-weight:500;color:var(--mut)}
   .plan ul{list-style:none;display:grid;gap:10px;margin:24px 0 28px;flex:1}
+  .plan .btn{justify-content:center;height:58px;padding:0 14px;white-space:nowrap;transition:transform .15s,background .15s,border-color .15s}
+  .plan .btn svg{width:22px;height:22px;flex:none;fill:currentColor}
+  .plan .btn.ghost{background:rgba(245,243,238,.07);border:1.5px solid #6A6A74}
+  .plan .btn.ghost svg{fill:var(--acc)}
+  .plan .btn.ghost:hover{border-color:var(--acc);background:rgba(198,244,50,.1)}
+  .plan .btn:focus-visible{outline:3px solid var(--txt);outline-offset:3px}
+  @media(min-width:821px) and (max-width:1000px){.plan .btn{font-size:16px}.plan .btn svg{display:none}}
+  @media(max-width:350px){.plan .btn{font-size:16px;padding:0 8px;gap:8px}}
   .plan li::before{content:"✓ ";color:var(--acc);font-weight:800}
   .plan.hot{border-color:var(--acc);position:relative}
   .plan.hot::before{content:"Mais escolhido";position:absolute;top:-13px;left:28px;background:var(--acc);color:var(--acc-ink);font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px}
@@ -551,7 +559,7 @@
           <li>GA4, Pixel e Clarity configurados</li>
           <li>Artes do produto incluídas</li>
         </ul>
-        <a class="btn" href="#agenda">Começar</a>
+        <a class="btn" href="https://wa.me/5542999655157?text=Ol%C3%A1%21%20Quero%20a%20P%C3%A1gina%20que%20Converte%20para%20a%20minha%20loja.%20%28LP-ECOM-BR%29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Quero minha página</a>
       </div>
       <div class="card plan">
         <h3>Sprint de Ajustes</h3>
@@ -565,7 +573,7 @@
           <li>Novas integrações e apps</li>
           <li>Atendimento direto no WhatsApp</li>
         </ul>
-        <a class="btn ghost" href="#agenda">Falar com a gente</a>
+        <a class="btn ghost" href="https://wa.me/5542999655157?text=Ol%C3%A1%21%20Quero%20um%20Sprint%20de%20Ajustes%20na%20minha%20loja.%20%28LP-ECOM-BR%29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Pedir um ajuste</a>
       </div>
       <div class="card plan">
         <h3>Time de Conversão</h3>
@@ -579,7 +587,7 @@
           <li>Relatório mensal de resultados</li>
           <li>Gerente de conta dedicado</li>
         </ul>
-        <a class="btn ghost" href="#agenda">Montar escopo</a>
+        <a class="btn ghost" href="https://wa.me/5542999655157?text=Ol%C3%A1%21%20Quero%20montar%20o%20escopo%20do%20Time%20de%20Convers%C3%A3o%20para%20a%20minha%20loja.%20%28LP-ECOM-BR%29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Montar meu escopo</a>
       </div>
     </div>
     <div class="guarantee">
