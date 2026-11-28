@@ -4,6 +4,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { sql, temBanco, garantirTabelas } from "../lib/db.js";
 import { sanitizarAnalise } from "../lib/sanitizar.js";
 import { permitir } from "../lib/limite.js";
+import { autenticado } from "../lib/auth.js";
 
 // Salva o lead no CRM (Neon). Devolve o id ou null.
 async function salvarNoCrm(lead, analise) {
@@ -141,7 +142,8 @@ export default async function handler(req, res) {
   } catch (e) {
     return res.status(400).json({ erro: e.message });
   }
-  if (!(await permitir(req, "relatorio", 5, 60))) {
+  // Equipe logada no CRM não tem limite; público: 10 cadastros por hora por IP
+  if (!autenticado(req) && !(await permitir(req, "relatorio", 10, 60))) {
     return res.status(429).json({ erro: "Muitos envios seguidos. Tente de novo em uma hora ou fale com a gente no WhatsApp." });
   }
 

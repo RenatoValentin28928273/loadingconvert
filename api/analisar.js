@@ -3,6 +3,7 @@
 import { validarUrl } from "../lib/url.js";
 import { extrairPagina, rodarChecks, pontuar } from "../lib/checks.js";
 import { permitir } from "../lib/limite.js";
+import { autenticado } from "../lib/auth.js";
 import { extrairProduto } from "../lib/produto.js";
 
 const UA =
@@ -58,7 +59,8 @@ export default async function handler(req, res) {
   } catch (e) {
     return res.status(400).json({ erro: e.message });
   }
-  if (!(await permitir(req, "analisar", 20, 60))) {
+  // Equipe logada no CRM não tem limite; público: 40 análises por hora por IP
+  if (!autenticado(req) && !(await permitir(req, "analisar", 40, 60))) {
     return res.status(429).json({ erro: "Você fez muitas análises seguidas. Tente de novo em uma hora." });
   }
 
