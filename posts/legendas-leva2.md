@@ -8,13 +8,13 @@ Prévia: `grid-preview-leva2.jpg` · Artes: `out/post-10..18-slide-YY.jpg`
 
 ## Post 10: Antes de trocar o gestor (imagem, verde)
 **Legenda:**
-Toda semana a gente conversa com loja que já trocou de gestor de tráfego duas ou três vezes.
+Trocar de gestor de tráfego é fácil. Difícil é descobrir depois que o problema não era ele.
 
-O CPC muda, o criativo muda, o público muda. A página continua igual. E a conversão também.
+O CPC muda, o criativo muda, o público muda. A página continua igual. E a conversão pode continuar também.
 
 Antes da próxima troca, faça um teste simples: abra sua página de produto no celular, como se fosse um cliente que nunca ouviu falar da sua marca. Você compraria?
 
-Se a resposta for "talvez", o problema não é o gestor.
+Se a resposta for "talvez", o problema pode não ser o gestor.
 
 #trafegopago #gestordetrafego #cro #ecommerce #lojavirtual
 

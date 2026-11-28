@@ -31,3 +31,12 @@
 | Post | Formato | Link |
 |---|---|---|
 | 19 Atual x Proposta | carrossel 9 | https://www.instagram.com/p/DgTAo7Am-UG/ |
+
+## Legendas corrigidas (28/11/2026, editadas pelo navegador)
+
+| Post | Link |
+|---|---|
+| 2 | https://www.instagram.com/p/DgSl1UJgjDM/ |
+| 5 | https://www.instagram.com/p/DgSmCZTjYdM/ |
+| 7 | https://www.instagram.com/p/DgSmHhZjCiQ/ (arte antiga no ar; nova em `out/post-07-v2.jpg`) |
+| 10 | https://www.instagram.com/p/DgSm47ZgrhI/ |

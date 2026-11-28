@@ -30,7 +30,7 @@ Quer uma análise da sua página? Mande AUDITORIA no direct.
 **Legenda:**
 Você paga pelo clique. Se a página não vende, esse dinheiro vai embora.
 
-Os 5 sinais mais comuns que a gente encontra nas auditorias:
+5 sinais para conferir na sua página agora:
 1. Título que descreve o produto, não o resultado
 2. Preço antes do motivo para pagar
 3. Frete e prazo só no checkout
@@ -90,7 +90,7 @@ O gestor de tráfego entregou o clique. O criativo funcionou. O CPC está ok.
 
 Mesmo assim, a venda não vem.
 
-Na maioria dos casos que a gente analisa, o gargalo está depois do clique: a página não explica, não convence e não facilita a compra.
+Quando isso acontece, olhe para o que vem depois do clique: a página explica, convence e facilita a compra?
 
 Aumentar o orçamento sem consertar isso só aumenta o desperdício.
 
@@ -120,7 +120,7 @@ Ajuste rápido: mostre a consulta de CEP, o prazo de entrega e as condições de
 **Legenda:**
 Design bonito sem estratégia é só decoração.
 
-Na loadingconvert, quem pensa a conversão, quem desenha e quem programa trabalham juntos. Cada decisão parte dos dados da sua loja, o tracking fica pronto desde o primeiro dia e cada nova versão é comparada com a anterior.
+Na loadingconvert, quem pensa a conversão, quem desenha e quem programa trabalham juntos. Cada decisão parte dos dados da sua loja, e a página é entregue com a medição pronta, para comparar antes e depois.
 
 Uma página vale pelo que vende, não pelo quanto é bonita.
 

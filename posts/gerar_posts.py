@@ -157,7 +157,7 @@ POSTS = [
             <li>Ninguém mede depois da entrega</li><li>Cada ajuste vira um novo orçamento</li></ul></div>
           <div class="col good"><h3>Na loadingconvert</h3><ul>
             <li>CRO, design e dev no mesmo time</li><li>Decisão baseada em dados</li>
-            <li>Tracking configurado desde o dia 1</li><li>Cada versão testada contra a anterior</li></ul></div>
+            <li>Você aprova o layout antes do código</li><li>Medição pronta para comparar antes e depois</li></ul></div>
         </div>''']),
     # 8 — carrossel: auditoria em 60s
     ("dark", [
