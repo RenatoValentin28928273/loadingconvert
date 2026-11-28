@@ -40,3 +40,11 @@
 | 5 | https://www.instagram.com/p/DgSmCZTjYdM/ |
 | 7 (republicado com `out/post-07-v2.jpg`) | https://www.instagram.com/p/DgTFX89G_nt/ |
 | 10 | https://www.instagram.com/p/DgSm47ZgrhI/ |
+
+## Post 21 (28/11/2026, publicado pelo Windsor)
+
+| Post | Formato | Media ID | Link |
+|---|---|---|---|
+| 21 Estudo de layout: moda e bem-estar (sopro.) | carrossel 7 | 18125500426984122 | https://www.instagram.com/p/DgTdp0aiiCN/ |
+
+Post 20 (bem-estar, tília) pronto em `out/post-20-slide-01..07.jpg`, ainda não publicado.
