@@ -25,3 +25,9 @@
 | 16 Descreve × vende | imagem | 18030327500870613 |
 | 17 FAQ que vende | carrossel 7 | 17941203993126932 |
 | 18 Sua loja carrega (fixar) | imagem | 18142386973623875 |
+
+## Post 19 (28/11/2026, publicado pelo navegador)
+
+| Post | Formato | Link |
+|---|---|---|
+| 19 Atual x Proposta | carrossel 9 | https://www.instagram.com/p/DgTAo7Am-UG/ |
