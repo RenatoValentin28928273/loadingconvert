@@ -2,6 +2,8 @@
 // Registra o lead e gera o plano de ajustes com Claude. Só roda depois do cadastro.
 import Anthropic from "@anthropic-ai/sdk";
 import { sql, temBanco, garantirTabelas } from "../lib/db.js";
+import { sanitizarAnalise } from "../lib/sanitizar.js";
+import { permitir } from "../lib/limite.js";
 
 // Salva o lead no CRM (Neon). Devolve o id ou null.
 async function salvarNoCrm(lead, analise) {
@@ -98,19 +100,29 @@ async function registrarLead(lead, analise) {
 
 function validarLead(l) {
   if (!l || typeof l !== "object") return "Preencha seus dados.";
-  if (!l.nome || String(l.nome).trim().length < 2) return "Informe seu nome.";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(l.email || ""))) return "Informe um e-mail válido.";
-  if (String(l.whatsapp || "").replace(/\D/g, "").length < 10) return "Informe um WhatsApp com DDD.";
+  if (typeof l.nome !== "string" || l.nome.trim().length < 2 || l.nome.length > 120) return "Informe seu nome.";
+  if (typeof l.email !== "string" || l.email.length > 160 || !/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(l.email.trim())) return "Informe um e-mail válido.";
+  const w = String(l.whatsapp || "");
+  if (w.length > 30 || !/^[\d\s()+\-.]+$/.test(w) || w.replace(/\D/g, "").length < 10) return "Informe um WhatsApp com DDD.";
+  if (l.faturamento && (typeof l.faturamento !== "string" || l.faturamento.length > 60)) return "Faturamento inválido.";
   if (!l.consentimento) return "É preciso aceitar o contato para receber o relatório.";
   return null;
 }
 
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ erro: "Use POST." });
-  const { lead, analise } = req.body || {};
+  const { lead } = req.body || {};
   const erroLead = validarLead(lead);
   if (erroLead) return res.status(400).json({ erro: erroLead });
-  if (!analise?.url || !Array.isArray(analise.checks)) return res.status(400).json({ erro: "Rode o diagnóstico primeiro." });
+  let analise;
+  try {
+    analise = sanitizarAnalise(req.body?.analise);
+  } catch (e) {
+    return res.status(400).json({ erro: e.message });
+  }
+  if (!(await permitir(req, "relatorio", 5, 60))) {
+    return res.status(429).json({ erro: "Muitos envios seguidos. Tente de novo em uma hora ou fale com a gente no WhatsApp." });
+  }
 
   const [leadId] = await Promise.all([salvarNoCrm(lead, analise), registrarLead(lead, analise)]);
 

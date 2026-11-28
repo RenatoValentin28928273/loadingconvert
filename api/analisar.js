@@ -2,17 +2,28 @@
 // Diagnóstico gratuito: PageSpeed (mobile) + checagens de CRO no HTML.
 import { validarUrl } from "../lib/url.js";
 import { extrairPagina, rodarChecks, pontuar } from "../lib/checks.js";
+import { permitir } from "../lib/limite.js";
 
 const UA =
   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1";
 
 async function buscarHtml(url) {
   try {
-    const r = await fetch(url, {
-      headers: { "User-Agent": UA, "Accept-Language": "pt-BR,pt;q=0.9" },
-      redirect: "follow",
-      signal: AbortSignal.timeout(12000),
-    });
+    // Segue redirecionamentos manualmente, validando cada destino (evita acesso a endereços internos)
+    let atual = url;
+    let r;
+    for (let i = 0; i < 6; i++) {
+      r = await fetch(atual, {
+        headers: { "User-Agent": UA, "Accept-Language": "pt-BR,pt;q=0.9" },
+        redirect: "manual",
+        signal: AbortSignal.timeout(12000),
+      });
+      const destino = r.status >= 300 && r.status < 400 ? r.headers.get("location") : null;
+      if (!destino) break;
+      atual = validarUrl(new URL(destino, atual).toString());
+      if (i === 5) return { html: "", status: 0 };
+    }
+    Object.defineProperty(r, "url", { value: atual });
     const tipo = r.headers.get("content-type") || "";
     if (!r.ok || !tipo.includes("html")) return { html: "", status: r.status };
     const html = (await r.text()).slice(0, 3_000_000);
@@ -45,6 +56,9 @@ export default async function handler(req, res) {
     url = validarUrl(req.body?.url);
   } catch (e) {
     return res.status(400).json({ erro: e.message });
+  }
+  if (!(await permitir(req, "analisar", 20, 60))) {
+    return res.status(429).json({ erro: "Você fez muitas análises seguidas. Tente de novo em uma hora." });
   }
 
   const [{ html, status, finalUrl }, psi] = await Promise.all([buscarHtml(url), buscarPageSpeed(url)]);
