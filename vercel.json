@@ -3,6 +3,9 @@
     "api/analisar.js": { "maxDuration": 60 },
     "api/relatorio.js": { "maxDuration": 60 }
   },
+  "crons": [
+    { "path": "/api/crm/limpeza", "schedule": "17 6 * * *" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
