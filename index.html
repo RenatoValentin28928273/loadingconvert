@@ -74,8 +74,37 @@
   .vs .good li::before{content:"→ ";color:var(--acc);font-weight:800}
 
   /* Processo */
-  .step .n{font-size:14px;color:var(--acc);font-weight:700;margin-bottom:12px}
-  .step p{color:var(--mut);margin-top:8px}
+
+  .etapas{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);column-gap:28px;margin-top:44px}
+  .etapa{display:grid;grid-template-rows:subgrid;grid-row:span 7;align-content:start}
+  .et-barra{height:8px;border-radius:99px;background:#26262C;margin-bottom:22px;position:relative;overflow:hidden}
+  .et-barra::after{content:"";position:absolute;inset:0;width:var(--p);background:var(--acc);border-radius:99px}
+  .et-vis{height:290px;border-radius:var(--r);border:1px solid var(--line);background:var(--bg2);position:relative;overflow:hidden;margin-bottom:22px}
+  .v1 img{position:absolute;left:50%;top:-158px;width:250px;height:auto;margin-left:-125px}
+  .v1 i{position:absolute;width:120px;height:120px;margin:-60px;border-radius:50%;background:radial-gradient(circle,rgba(255,60,40,.8),rgba(255,190,40,.5) 45%,rgba(255,220,60,0) 70%)}
+  .v1 i.q{width:74px;height:74px;margin:-37px}
+  .v1 b{position:absolute;background:#FF6B5A;color:#0E0E10;font-size:13px;font-weight:700;padding:5px 11px;border-radius:99px;white-space:nowrap}
+  .v2{display:flex;align-items:center;justify-content:center;gap:14px}
+  .v2 .wf,.v2 .pr{width:124px;height:252px;border-radius:16px;overflow:hidden;flex:none}
+  .v2 .wf{border:2px dashed #4A4A52;padding:11px;display:grid;gap:8px;align-content:start}
+  .v2 s{display:block;height:13px;border-radius:5px;background:#34343B;text-decoration:none}
+  .v2 s.ac{background:rgba(198,244,50,.5)}
+  .v2 .wf div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .v2 .pr{border:3px solid var(--acc)}.v2 .pr img{width:100%;height:auto;display:block}
+  .v2 em{font-style:normal;color:var(--acc);font-size:24px;font-weight:800}
+  .v3{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+  .v3 p{font-size:14px;color:var(--mut);font-weight:600}
+  .v3 div{display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:15px;font-weight:600}
+  .v3 u{text-decoration:none;width:24px;height:24px;border-radius:50%;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-size:13px;font-weight:800;flex:none}
+  .v3 code{margin-left:auto;font:12px ui-monospace,Consolas,monospace;color:var(--mut)}
+  .et-tempo{color:var(--acc);font-weight:700;font-size:14.5px;margin-bottom:8px}
+  .etapa h3{font-size:24px;font-weight:800}
+  .et-txt{color:var(--mut);margin:10px 0 18px;text-wrap:pretty}
+  .et-rec,.et-prec{border-top:1px solid var(--line);padding-top:13px;font-size:15.5px;text-wrap:pretty}
+  .et-rec{font-weight:600}.et-prec{margin-top:13px;color:var(--mut)}
+  .et-rec span,.et-prec span{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:2px}
+  .et-fim{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:48px;padding:24px 28px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg2)}
+  @media(max-width:900px){.etapas{grid-template-columns:1fr;row-gap:0}.etapa{grid-template-rows:auto;grid-row:auto;margin-bottom:52px}}
 
   /* Antes/depois */
   .estudo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:56px;align-items:center}
@@ -228,12 +257,52 @@
 <section id="processo">
   <div class="wrap">
     <span class="eyebrow">Como funciona</span>
-    <h2>Três etapas. Cerca de 15 dias.</h2>
-    <div class="grid g3" style="margin-top:36px">
-      <div class="card step"><div class="n">01 / DIAGNÓSTICO</div><h3>Encontrar o atrito</h3><p>Auditamos sua página com analytics, Microsoft Clarity e seus dados de venda para achar onde o cliente desiste.</p></div>
-      <div class="card step"><div class="n">02 / CONSTRUÇÃO</div><h3>Desenhar o caminho até a compra</h3><p>Copy, design e desenvolvimento pensados para o mobile, na sua plataforma: Shopify, Nuvemshop, Yampi, Tray ou VTEX.</p></div>
-      <div class="card step"><div class="n">03 / OTIMIZAÇÃO</div><h3>Medir, aprender, melhorar</h3><p>Acompanhamos os números depois da entrega e sugerimos os próximos testes com base no que os dados mostram.</p></div>
-    </div>
+    <h2>Você sabe o que acontece em cada etapa.</h2>
+    <p class="lead">E o que recebe no fim de cada uma.</p>
+    <ol class="etapas">
+      <li class="etapa">
+        <div class="et-barra" style="--p:33%"></div>
+        <div class="et-vis v1" aria-hidden="true">
+          <img src="/img/olmeira-atual.webp" alt="" width="824" height="1888" loading="lazy">
+          <i style="left:50%;top:24px"></i><i class="q" style="left:32%;top:172px"></i>
+          <b style="left:49%;top:139px">preço sem parcela</b><b style="left:49%;top:188px">opções escondidas</b><b style="left:49%;top:248px">sem frete nem prazo</b>
+        </div>
+        <p class="et-tempo">Etapa 1 · antes do layout</p>
+        <h3>Encontrar o que trava a venda</h3>
+        <p class="et-txt">Olhamos sua página com analytics, gravações do Clarity e seus dados de venda para ver onde o cliente desiste.</p>
+        <p class="et-rec"><span>Você recebe</span>A lista de problemas em ordem de impacto.</p>
+        <p class="et-prec"><span>De você</span>Acesso ao Google Analytics e à loja.</p>
+      </li>
+      <li class="etapa">
+        <div class="et-barra" style="--p:66%"></div>
+        <div class="et-vis v2" aria-hidden="true">
+          <div class="wf"><s style="height:74px"></s><s style="width:72%"></s><s style="width:46%"></s><s class="ac" style="width:60%"></s><div><s></s><s></s><s></s></div><s style="height:26px"></s><s class="ac" style="height:34px"></s></div>
+          <em>→</em>
+          <div class="pr"><img src="/img/olmeira-proposta.webp" alt="" width="824" height="1888" loading="lazy"></div>
+        </div>
+        <p class="et-tempo">Etapa 2 · cerca de 15 dias úteis</p>
+        <h3>Construir a página nova</h3>
+        <p class="et-txt">Texto, design e desenvolvimento pensados primeiro para o celular, em Shopify, Nuvemshop, Yampi, Tray ou VTEX.</p>
+        <p class="et-rec"><span>Você recebe</span>O layout para aprovar e, depois, a página pronta.</p>
+        <p class="et-prec"><span>De você</span>Fotos, informações do produto e sua aprovação.</p>
+      </li>
+      <li class="etapa">
+        <div class="et-barra" style="--p:100%"></div>
+        <div class="et-vis v3" aria-hidden="true">
+          <p>Eventos da página</p>
+          <div><u>✓</u>Viu o produto<code>view_item</code></div>
+          <div><u>✓</u>Pôs no carrinho<code>add_to_cart</code></div>
+          <div><u>✓</u>Iniciou a compra<code>begin_checkout</code></div>
+          <div><u>✓</u>Comprou<code>purchase</code></div>
+        </div>
+        <p class="et-tempo">Etapa 3 · na publicação</p>
+        <h3>Publicar com tudo medido</h3>
+        <p class="et-txt">A página entra no ar com GA4, Pixel e Clarity configurados, para você comparar antes e depois com número.</p>
+        <p class="et-rec"><span>Você recebe</span>A página no ar e a medição funcionando.</p>
+        <p class="et-prec"><span>Quer continuar?</span>Testes A/B e relatório mensal são do Time de Conversão.</p>
+      </li>
+    </ol>
+    <div class="et-fim"><p><b>Se você não aprovar o layout, devolvemos 100% da entrada.</b> Está no contrato.</p><a class="btn" href="/diagnostico/">Começar pelo diagnóstico grátis →</a></div>
   </div>
 </section>
 
