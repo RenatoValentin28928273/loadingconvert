@@ -87,6 +87,16 @@
   .det .passos{margin-top:0}
   .checks li.item{display:block;padding:6px 0;border-bottom:1px solid #1F1F24}
   .checks li.item .rot{flex:1}
+  .exemplo{margin-top:10px;background:#101014;border:1px dashed #3A3A42;border-radius:10px;padding:10px 12px}
+  .exemplo small{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+  .exemplo div{font-size:13.5px;color:var(--txt);white-space:pre-line}
+  .exemplo code{display:block;font:12px/1.5 ui-monospace,Consolas,monospace;color:var(--acc);white-space:pre;overflow-x:auto;padding-bottom:2px}
+  .print{margin-top:10px}
+  .recorte{position:relative;overflow:hidden;border-radius:10px;border:1px solid var(--line);background:#fff;max-width:100%}
+  .recorte img{position:absolute;max-width:none}
+  .marca{position:absolute;border:3px solid #FF6B5A;border-radius:6px;box-shadow:0 0 0 9999px rgba(14,14,16,.45)}
+  .print img.tela{display:block;width:200px;max-width:100%;border-radius:14px;border:4px solid #2A2A30}
+  .print figcaption{font-size:12.5px;color:var(--mut);margin-top:6px;line-height:1.4}
   .leaks{display:grid;gap:12px;margin-top:20px}
   .leak{display:flex;gap:16px;align-items:flex-start}
   .leak .num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--red);color:var(--ink);display:grid;place-items:center;font-weight:800}
@@ -241,6 +251,7 @@
       const data = await r.json();
       if (!r.ok) throw new Error(data.erro || "Não foi possível analisar.");
       analise = data;
+      await prepararPrints(data);
       mostrarResultado(data);
     } catch (err) {
       $("erroScan").textContent = err.message || "Erro inesperado. Tente de novo.";
@@ -276,7 +287,7 @@
           <div class="leak-corpo">
             <div class="linha-info"><h3>${esc(t.label)}</h3>${botaoInfo("vz-" + i, t.label)}</div>
             <p class="resumo-leak">${esc(t.problema || t.dica)}</p>
-            <div class="det" id="vz-${i}" hidden>${passosCheck({ ...t, ok: false })}</div>
+            <div class="det" id="vz-${i}" hidden>${passosCheck({ ...t, ok: false }, d)}</div>
           </div>
         </div>`).join("")
       : `<p class="muted">Não encontramos falhas graves nas checagens automáticas. A auditoria ao vivo encontra os ajustes finos.</p>`;
@@ -365,7 +376,85 @@
   const botaoInfo = (alvo, rotulo) =>
     `<button class="info inline" type="button" data-alvo="${esc(alvo)}" aria-expanded="false" aria-label="Entender: ${esc(rotulo)}">i</button>`;
 
-  function passosCheck(k) {
+  // Exemplos concretos para "O que fazer" (t = texto pronto, c = trecho de código)
+  const EXEMPLOS = {
+    perf: { t: "Uma foto de produto de 1,2 MB em JPG, convertida para WebP, costuma cair para 150 a 250 KB sem diferença visível." },
+    lcp: { c: '<img src="produto.webp" fetchpriority="high"\n     width="600" height="600" alt="...">' },
+    cls: { c: '<img src="banner.webp" width="1200" height="400" alt="...">\n<!-- com largura e altura, o navegador reserva o espaço -->' },
+    tbt: { t: "Carregar o chat e os pop-ups só depois que o cliente rolar a página, ou 5 segundos após abrir, em vez de no carregamento." },
+    peso: { t: "Usar só 2 pesos de fonte (400 e 700), trocar GIFs animados por imagem estática e comprimir os banners." },
+    preco: { t: "Whey Protein Isolado 900g\nR$ 199,90\n(logo abaixo do nome do produto, antes da galeria de detalhes)" },
+    parcelas: { t: "R$ 199,90\nou 10x de R$ 19,99 sem juros" },
+    pix: { t: "R$ 189,90 no Pix (5% de desconto)" },
+    botao: { t: "[ COMPRAR AGORA ]\nBotão grande, com cor de destaque e fixo no rodapé da tela no celular." },
+    avaliacoes: { t: "★★★★★ 4,8 (1.243 avaliações)\n“Chegou rápido e o sabor é ótimo.” Ana, Curitiba" },
+    troca: { t: "✓ Troca grátis em até 30 dias\n✓ Garantia de 12 meses" },
+    seguranca: { t: "Compra 100% segura · Selo RA1000 Reclame Aqui · Site protegido (SSL)" },
+    cnpj: { t: "Loja Exemplo LTDA · CNPJ 00.000.000/0001-00\nRua Exemplo, 100 · São Paulo/SP" },
+    https: { t: "https://sualoja.com.br (com o cadeado ao lado do endereço)" },
+    cep: { t: "[ Digite seu CEP ]  [ Calcular ]\nSedex: R$ 19,90 · chega em 3 dias úteis" },
+    prazo: { t: "Compre hoje e receba até quinta-feira, 5/12" },
+    frete: { t: "Frete grátis acima de R$ 299 para todo o Brasil" },
+    title: { c: "<title>Whey Protein Isolado 900g Chocolate | Marca</title>" },
+    metadesc: { c: '<meta name="description" content="Whey isolado com 27 g\nde proteína por dose. 10x sem juros e frete grátis\nacima de R$ 299.">' },
+    h1: { c: "<h1>Whey Protein Isolado 900g Chocolate</h1>\n<!-- apenas um H1 por página -->" },
+    descricao: { t: "1. Para quem é\n2. Benefícios principais\n3. Modo de uso\n4. Composição e medidas\n5. O que vem na embalagem" },
+    faq: { t: "Perguntas frequentes\n• Qual o prazo de entrega?\n• Posso trocar se não gostar?\n• Tem garantia?" },
+    alt: { c: '<img src="whey-chocolate.webp"\n     alt="Pote de whey isolado sabor chocolate, 900 g">' },
+    viewport: { c: '<meta name="viewport"\n      content="width=device-width, initial-scale=1">' },
+    schema: { c: '<script type="application/ld+json">\n{"@context":"https://schema.org","@type":"Product",\n "name":"Whey Isolado 900g",\n "offers":{"@type":"Offer","price":"199.90",\n  "priceCurrency":"BRL","availability":"InStock"}}\n<\/script>' },
+    whatsapp: { c: '<a href="https://wa.me/5511999999999?text=Tenho%20uma\n%20dúvida%20sobre%20o%20Whey%20Isolado">Tirar dúvida</a>' },
+    acess: { t: "Texto cinza-claro (#999999) sobre fundo branco tem contraste baixo. Use #555555 ou mais escuro para textos pequenos." },
+    seo: { c: '<!-- confira que a página NÃO tem: -->\n<meta name="robots" content="noindex">' },
+  };
+  const exemploHtml = (id) => {
+    const ex = EXEMPLOS[id];
+    if (!ex) return "";
+    return `<div class="exemplo"><small>Exemplo</small>${ex.c ? `<code>${esc(ex.c)}</code>` : `<div>${esc(ex.t)}</div>`}</div>`;
+  };
+
+  // ===== Prints de evidência =====
+  // Converte o print da página inteira em URL de objeto uma vez só (evita repetir 300+ KB no HTML)
+  async function prepararPrints(d) {
+    if (d?.prints?.full?.data && !d.prints.full.url) {
+      try { d.prints.full.url = URL.createObjectURL(await (await fetch(d.prints.full.data)).blob()); }
+      catch { d.prints = null; }
+    }
+  }
+  // Recorte da página com o elemento destacado
+  function printRecorte(d, chave, legenda) {
+    const r = d?.prints?.rects?.[chave], f = d?.prints?.full;
+    if (!r || !f?.url) return "";
+    const W = f.width, H = f.height, pad = 16, minW = 220, minH = 140, maxH = 460, TELA = 240;
+    let x0 = Math.max(0, r.left - pad), rw = Math.min(W - x0, r.width + pad * 2);
+    if (rw < minW) { rw = Math.min(W, minW); x0 = Math.max(0, Math.min(W - rw, r.left + r.width / 2 - rw / 2)); }
+    let y0 = Math.max(0, r.top - pad), rh = Math.min(H - y0, r.height + pad * 2, maxH);
+    if (rh < minH) { rh = Math.min(H, minH); y0 = Math.max(0, Math.min(H - rh, r.top + r.height / 2 - rh / 2)); }
+    const s = TELA / rw;
+    return `<figure class="print">
+      <div class="recorte" style="width:${TELA}px;height:${Math.round(rh * s)}px">
+        <img src="${f.url}" alt="" style="width:${W * s}px;left:${-x0 * s}px;top:${-y0 * s}px">
+        <span class="marca" style="left:${(r.left - x0) * s}px;top:${(r.top - y0) * s}px;width:${r.width * s}px;height:${Math.min(r.height, rh) * s}px"></span>
+      </div>
+      <figcaption>${esc(legenda)}${r.rotulo ? `: “${esc(r.rotulo)}”` : ""}</figcaption></figure>`;
+  }
+  // Primeira tela do celular (o que o cliente vê antes de rolar)
+  function printPrimeiraTela(d) {
+    if (typeof d?.screenshot !== "string" || !/^data:image\/(jpeg|png|webp);base64,/.test(d.screenshot)) return "";
+    return `<figure class="print"><img class="tela" src="${d.screenshot}" alt="Primeira tela da página no celular">
+      <figcaption>Primeira tela no celular: é o que o cliente vê antes de rolar a página.</figcaption></figure>`;
+  }
+  const PRIMEIRA_TELA = new Set(["preco", "parcelas", "pix", "botao", "avaliacoes", "troca", "seguranca", "cep", "prazo", "frete"]);
+  function printDoCheck(k, d) {
+    if (k.id === "lcp") return printRecorte(d, "lcp", "Elemento principal da tela, o que mais demorou para aparecer");
+    if (k.id === "cls" && k.ok === false) return printRecorte(d, "cls", "Elemento que mais se moveu durante o carregamento");
+    if (k.id === "alt" && k.ok === false) return printRecorte(d, "alt", "Exemplo de imagem sem texto alternativo");
+    if (k.id === "acess" && k.ok === false) return printRecorte(d, "contraste", "Exemplo de texto com pouco contraste");
+    if (PRIMEIRA_TELA.has(k.id) && k.ok === false) return printPrimeiraTela(d);
+    return "";
+  }
+
+  function passosCheck(k, d) {
     const sem = "Não há detalhes para este ponto.";
     let problema, fazer;
     if (k.ok === true) {
@@ -380,8 +469,8 @@
     }
     return `<div class="passos">
       <div><small>1 · Problema</small><p>${esc(problema)}</p></div>
-      <div><small>2 · Evidência</small><p>${esc(k.evidencia || sem)}</p></div>
-      <div><small>3 · O que fazer</small><p>${esc(fazer)}</p></div>
+      <div><small>2 · Evidência</small><p>${esc(k.evidencia || sem)}</p>${printDoCheck(k, d)}</div>
+      <div><small>3 · O que fazer</small><p>${esc(fazer)}</p>${k.ok === true ? "" : exemploHtml(k.id)}</div>
     </div>`;
   }
 
@@ -423,8 +512,8 @@
       <div class="ex-topo"><b>${esc(mt.nome)}: ${esc(v)}</b><span class="selo" style="background:${COR_ESTADO[st]}">${ROTULO_ESTADO[st]}</span><button class="fechar" type="button" aria-label="Fechar">×</button></div>
       <div class="passos">
         <div><small>1 · Problema</small><p>${esc(mt.problema[st])}</p></div>
-        <div><small>2 · Evidência</small><p>${esc(mt.evidencia(v))}</p></div>
-        <div><small>3 · O que fazer</small><p>${esc(mt.fazer[st])}</p></div>
+        <div><small>2 · Evidência</small><p>${esc(mt.evidencia(v))}</p>${id === "lcp" ? printRecorte(d, "lcp", "Elemento principal da tela, o que mais demorou para aparecer") : id === "cls" && st !== "bom" ? printRecorte(d, "cls", "Elemento que mais se moveu durante o carregamento") : ""}</div>
+        <div><small>3 · O que fazer</small><p>${esc(mt.fazer[st])}</p>${st === "bom" ? "" : exemploHtml(id)}</div>
       </div>`;
     box.hidden = false;
     box.querySelector(".fechar").addEventListener("click", () => abrirExplicacao(id, d));
@@ -439,7 +528,7 @@
     $("btnLead").textContent = analise.iaDisponivel === false ? "Carregando…" : "Escrevendo seu plano… (até 40 s)";
     try {
       const lead = { nome: $("nome").value, email: $("email").value, whatsapp: $("whats").value, faturamento: $("fat").value, consentimento: $("consent").checked };
-      const r = await fetch("/api/relatorio", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lead, analise }) });
+      const r = await fetch("/api/relatorio", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lead, analise: { ...analise, prints: undefined } }) });
       const data = await r.json();
       if (!r.ok) throw new Error(data.erro || "Não foi possível gerar o relatório.");
       mostrarCompleto(data);
@@ -478,7 +567,7 @@
         const [s, col] = icone[k.ok];
         return `<li class="item">
           <div class="linha-info"><span class="st" style="color:${col}">${s}</span><span class="rot">${esc(k.label)}</span>${botaoInfo("ck-" + k.id, k.label)}</div>
-          <div class="det" id="ck-${esc(k.id)}" hidden>${passosCheck(k)}</div>
+          <div class="det" id="ck-${esc(k.id)}" hidden>${passosCheck(k, analise)}</div>
         </li>`;
       }).join("")}</ul>`).join("");
     $("completo").style.display = "block";

@@ -83,6 +83,45 @@ export default async function handler(req, res) {
   const tbtMs = num("total-blocking-time");
   const bytes = num("total-byte-weight");
 
+  // Prints de evidência: print da página inteira + posição dos elementos apontados pelo Google
+  const fps = lh?.fullPageScreenshot;
+  // Lista todos os elementos (nodes) citados numa auditoria, na ordem em que aparecem
+  const nodesDe = (detalhes) => {
+    const out = [];
+    const fila = [detalhes];
+    while (fila.length) {
+      const x = fila.shift();
+      if (!x || typeof x !== "object") continue;
+      if (typeof x.lhId === "string") out.push(x);
+      for (const v of Object.values(x)) if (v && typeof v === "object") fila.push(v);
+    }
+    return out;
+  };
+  // Primeiro elemento visível (com tamanho) apontado pelas auditorias, na ordem de preferência
+  const regiao = (...auditIds) => {
+    for (const id of auditIds) {
+      for (const n of nodesDe(lh?.audits?.[id]?.details)) {
+        const r = fps?.nodes?.[n.lhId];
+        if (r && r.width > 0 && r.height > 0 && r.left < (fps.screenshot?.width || 9999)) {
+          return { left: r.left, top: r.top, width: r.width, height: r.height, rotulo: String(n.nodeLabel || "").slice(0, 80) };
+        }
+      }
+    }
+    return null;
+  };
+  const rects = fps?.screenshot?.data
+    ? {
+        lcp: regiao("lcp-breakdown-insight", "lcp-discovery-insight", "largest-contentful-paint-element"),
+        cls: regiao("cls-culprits-insight", "layout-shifts", "layout-shift-elements"),
+        alt: regiao("image-alt"),
+        contraste: regiao("color-contrast"),
+      }
+    : {};
+  const temRect = Object.values(rects).some(Boolean);
+  const prints = temRect
+    ? { full: { data: fps.screenshot.data, width: fps.screenshot.width, height: fps.screenshot.height }, rects }
+    : null;
+
   res.setHeader("Cache-Control", "no-store");
   return res.status(200).json({
     url: finalUrl || url,
@@ -102,6 +141,7 @@ export default async function handler(req, res) {
     // Valores brutos para a explicação de cada métrica na tela
     metricasNum: { lcpMs, cls: clsVal, tbtMs, bytes },
     screenshot: lh?.audits?.["final-screenshot"]?.details?.data || null,
+    prints,
     // Material para o relatório com IA (enviado de volta em /api/relatorio)
     contexto: {
       title: pagina.title,
