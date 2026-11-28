@@ -37,7 +37,7 @@ async function salvarIa(id, ia) {
 const SCHEMA = {
   type: "object",
   additionalProperties: false,
-  required: ["resumo", "pontos_fortes", "prioridades", "titulo_sugerido", "proximo_passo"],
+  required: ["resumo", "pontos_fortes", "prioridades", "titulo_sugerido", "proximo_passo", "exemplos"],
   properties: {
     resumo: { type: "string", description: "2 a 3 frases sobre o estado da página e o maior gargalo." },
     pontos_fortes: { type: "array", items: { type: "string" }, description: "Até 3 coisas que a página já faz bem." },
@@ -58,6 +58,27 @@ const SCHEMA = {
       },
     },
     titulo_sugerido: { type: "string", description: "Sugestão de título (H1) orientado a benefício para o produto." },
+    exemplos: {
+      type: "object",
+      additionalProperties: false,
+      description: "Textos prontos para ESTE produto, usados nos exemplos visuais. Escreva no tom da loja.",
+      required: ["meta_description", "frase_troca", "titulo_h1", "faq", "descricao"],
+      properties: {
+        meta_description: { type: "string", description: "Meta description de até 155 caracteres para este produto." },
+        frase_troca: { type: "string", description: "Frase curta de troca/garantia, no tom da loja, sem inventar prazos que a loja não oferece (use 'Troca fácil' se não souber o prazo)." },
+        titulo_h1: { type: "string", description: "Título principal da página: nome do produto + benefício, até 70 caracteres." },
+        faq: {
+          type: "array",
+          description: "3 perguntas que clientes deste produto costumam fazer, com respostas curtas. Não invente fatos (prazo, material, garantia) que não estejam na página; quando não souber, oriente o cliente a consultar ou chamar no WhatsApp.",
+          items: { type: "object", additionalProperties: false, required: ["pergunta", "resposta"], properties: { pergunta: { type: "string" }, resposta: { type: "string" } } },
+        },
+        descricao: {
+          type: "array",
+          description: "4 seções curtas para a descrição do produto (ex.: Para quem é, Detalhes, Como usar ou cuidar, O que vem), usando apenas informações da página.",
+          items: { type: "object", additionalProperties: false, required: ["titulo", "texto"], properties: { titulo: { type: "string" }, texto: { type: "string" } } },
+        },
+      },
+    },
     proximo_passo: { type: "string", description: "Uma frase convidando para a auditoria ao vivo de 30 minutos." },
   },
 };
@@ -137,7 +158,9 @@ export default async function handler(req, res) {
     .map((k) => `- [${k.ok === true ? "OK" : k.ok === false ? "FALHOU" : "NÃO VERIFICADO"}] (${k.cat}) ${k.label}`)
     .join("\n");
   const ctx = analise.contexto || {};
+  const pr = analise.produto;
   const texto = `URL: ${analise.url}
+Produto: ${pr?.nome || "(não identificado)"}${pr?.preco ? ` · preço R$ ${pr.preco}` : ""}${pr?.loja ? ` · loja ${pr.loja}` : ""}${pr?.marca ? ` · marca ${pr.marca}` : ""}
 Nota geral automática: ${analise.nota}/100
 Métricas mobile: ${JSON.stringify(analise.metricas)}
 Title: ${ctx.title || "(vazio)"}

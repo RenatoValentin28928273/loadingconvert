@@ -78,7 +78,7 @@
   .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
   @media(max-width:640px){.passos{grid-template-columns:1fr}}
   .passos small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:4px}
-  .passos p{font-size:14.5px;color:#D8D6D0;line-height:1.5}
+  .passos > div > p{font-size:14.5px;color:#D8D6D0;line-height:1.5}
   .info.inline{position:static;flex:none;margin-left:auto}
   .linha-info{display:flex;align-items:center;gap:10px}
   .leak-corpo{flex:1;min-width:0}
@@ -89,9 +89,34 @@
   .checks li.item .rot{flex:1}
   .exemplo{margin-top:10px;background:#101014;border:1px dashed #3A3A42;border-radius:10px;padding:10px 12px}
   .exemplo small{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
-  .exemplo div{font-size:13.5px;color:var(--txt);white-space:pre-line}
+  .exemplo > div:not(.m-pdp){font-size:13.5px;color:var(--txt);white-space:pre-line}
   .exemplo code{display:block;font:12px/1.5 ui-monospace,Consolas,monospace;color:var(--acc);white-space:pre;overflow-x:auto;padding-bottom:2px}
   .ex-img{display:block;width:100%;max-width:260px;border-radius:10px;border:1px solid #2A2A30;margin:2px 0 8px;cursor:zoom-in}
+  .m-pdp{background:#fff;color:#1A1A1F;border-radius:12px;overflow:hidden;max-width:280px;margin:2px 0 8px;border:1px solid #2A2A30;font-size:13px;line-height:1.35}
+  .m-topo{text-align:center;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:10px;border-bottom:1px solid #EEE;font-size:13px}
+  .m-foto{height:150px;background:#F3F1EC;overflow:hidden}
+  .m-foto img{width:100%;height:100%;object-fit:cover;display:block}
+  .m-foto.sem img{display:none}
+  .m-corpo{padding:12px}
+  .m-nome{font-weight:700;font-size:15px;text-align:center}
+  .m-preco{font-size:20px;font-weight:700;text-align:center;margin-top:6px}
+  .m-parc,.m-av,.m-pix,.m-prazo{text-align:center;font-size:12.5px;margin-top:4px}
+  .m-pix{color:#0F7B5F;font-weight:700}.m-pix b{background:#0F7B5F;color:#fff;font-size:10px;padding:1px 5px;border-radius:5px}
+  .m-av span{color:#6B6B75}.m-est{color:#F5A623;letter-spacing:1px}
+  .m-prazo span{color:#6B6B75;font-size:11.5px}
+  .m-btn{color:#fff;text-align:center;font-weight:700;letter-spacing:.08em;padding:11px;border-radius:6px;margin-top:10px;font-size:13px}
+  .m-hl{outline:3px solid #9BD10F;outline-offset:3px;border-radius:6px;margin-top:8px}
+  .m-selos{display:grid;gap:4px;font-size:12px}.m-selos p{background:#F5F5F7;border-radius:6px;padding:6px 8px}
+  .m-cep{font-size:12px}.m-in{display:flex;gap:6px;margin:6px 0}.m-in span:first-child{flex:1;border:1px solid #CCC;border-radius:5px;padding:5px 7px;color:#999}
+  .m-ok{color:#fff;font-weight:700;border-radius:5px;padding:5px 9px}.m-l{display:flex;justify-content:space-between;padding:3px 0;border-top:1px solid #EEE}
+  .m-barra{color:#fff;text-align:center;font-weight:700;font-size:11.5px;padding:7px}
+  .m-q{display:flex;justify-content:space-between;gap:8px;padding:8px 2px;border-bottom:1px solid #EEE;font-size:12.5px}.m-r{font-size:12px;color:#555;padding:6px 2px}
+  .m-sec{font-size:12px;padding:3px 2px}
+  .m-tag{background:#9BD10F;color:#0E0E10;font-size:9px;padding:1px 5px;border-radius:9px;vertical-align:middle}
+  .m-nota{text-align:center;font-size:11px;color:#6B6B75;margin-top:6px}
+  .m-whats{position:absolute;right:12px;bottom:60px}.m-whats span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#25D366;color:#fff;font-size:22px}
+  .m-rodape{background:#16161A;color:#D8D6D0;padding:14px;font-size:12px;line-height:1.5}
+  .m-serp{padding:12px;font-family:Arial,sans-serif}.m-url{font-size:11px;color:#3C4043}.m-t{font-size:15px;color:#1A0DAB;margin:3px 0}.m-d{font-size:12px;color:#4D5156}
   .print{margin-top:10px}
   .recorte{position:relative;overflow:hidden;border-radius:10px;border:1px solid var(--line);background:#fff;max-width:100%}
   .recorte img{position:absolute;max-width:none}
@@ -101,7 +126,7 @@
   .leaks{display:grid;gap:12px;margin-top:20px}
   .leak{display:flex;gap:16px;align-items:flex-start}
   .leak .num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--red);color:var(--ink);display:grid;place-items:center;font-weight:800}
-  .leak p{color:var(--mut);margin-top:4px}
+  .leak-corpo > p{color:var(--mut);margin-top:4px}
   .aviso{background:#2A2410;border:1px solid #5A4A10;color:#F5E3A0;border-radius:12px;padding:12px 16px;margin-top:16px;font-size:15px}
 
   /* Gate */
@@ -253,6 +278,7 @@
       if (!r.ok) throw new Error(data.erro || "Não foi possível analisar.");
       analise = data;
       await prepararPrints(data);
+      carregarFonteLoja(data.produto);
       mostrarResultado(data);
     } catch (err) {
       $("erroScan").textContent = err.message || "Erro inesperado. Tente de novo.";
@@ -410,9 +436,88 @@
   };
   // Imagens de exemplo (loja fictícia), geradas por scripts/gerar_exemplos.py
   const COM_IMAGEM = new Set(["preco", "parcelas", "pix", "botao", "avaliacoes", "troca", "seguranca", "cnpj", "cep", "prazo", "frete", "faq", "whatsapp", "descricao", "title", "metadesc", "schema", "h1"]);
-  const exemploHtml = (id) => {
+  // ===== Exemplo no formato da PDP do cliente (dados reais do produto + recomendação aplicada) =====
+  const real = (n) => "R$ " + Number(n).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const urlImg = (u) => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ""; } catch { return ""; } };
+  const COM_MOCK = new Set(["preco", "parcelas", "pix", "botao", "avaliacoes", "troca", "seguranca", "cnpj", "cep", "prazo", "frete", "faq", "whatsapp", "descricao", "title", "metadesc", "schema", "h1"]);
+
+  function carregarFonteLoja(p) {
+    if (!p?.fonte || document.getElementById("fonte-loja")) return;
+    const l = document.createElement("link");
+    l.id = "fonte-loja"; l.rel = "stylesheet";
+    l.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(p.fonte).replace(/%20/g, "+")}:wght@400;700&display=swap`;
+    document.head.appendChild(l);
+  }
+
+  function mockPdp(id, d) {
+    const p = d?.produto;
+    if (!p?.nome || !COM_MOCK.has(id)) return "";
+    const ia = d.iaExemplos || {}; // preenchido pela IA quando houver (camada 2)
+    const cor = p.cor || "#111111";
+    const fonte = p.fonte ? `'${p.fonte}', ` : "";
+    const temPreco = Number.isFinite(p.preco);
+    const preco = temPreco ? real(p.preco) : "R$ —";
+    const nParc = !temPreco ? 10 : p.preco >= 300 ? 10 : p.preco >= 100 ? 6 : p.preco >= 50 ? 3 : 1;
+    const parcela = temPreco && nParc > 1 ? `ou ${nParc}x de ${real(p.preco / nParc)} sem juros` : "";
+    const pix = temPreco ? `${real(p.preco * 0.95)} no Pix` : "Pagamento no Pix";
+    const limiteFrete = temPreco ? Math.max(99, Math.ceil((p.preco * 1.3) / 100) * 100 - 1) : 299;
+    const loja = esc(p.loja || p.dominio || "Sua loja");
+    const nome = esc(p.nome);
+    const foto = urlImg(p.imagem)
+      ? `<div class="m-foto"><img src="${esc(urlImg(p.imagem))}" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.parentNode.classList.add('sem')"></div>`
+      : `<div class="m-foto sem"></div>`;
+    const hl = (html) => `<div class="m-hl">${html}</div>`;
+    const btn = (extra = "") => `<div class="m-btn" style="background:${cor}">COMPRAR</div>${extra}`;
+    const topo = `<div class="m-topo">${loja}</div>`;
+    const base = (meio, fimHtml = btn()) => `${topo}${foto}<div class="m-corpo"><p class="m-nome">${nome}</p>${meio}${fimHtml}</div>`;
+    const precoBloco = `<p class="m-preco">${preco}</p>`;
+    const serp = (destaque) => `<div class="m-serp"><p class="m-url">${esc(p.dominio)} › produto</p>
+      ${destaque === "title" ? hl(`<p class="m-t">${nome} | ${loja}</p>`) : `<p class="m-t">${nome} | ${loja}</p>`}
+      ${destaque === "schema" ? hl(`<p class="m-d"><span class="m-est">★★★★★</span> 4,9 · 86 avaliações · <b>${preco}</b> · Em estoque</p>`) : ""}
+      ${destaque === "metadesc"
+        ? hl(`<p class="m-d">${esc(ia.meta_description || `${p.nome} com entrega para todo o Brasil. ${parcela ? parcela.replace("ou ", "Até ") + "." : ""} Compre na ${p.loja || "loja"}.`)}</p>`)
+        : `<p class="m-d">${esc(ia.meta_description || `${p.nome} com entrega para todo o Brasil.`)}</p>`}</div>`;
+
+    let corpo;
+    switch (id) {
+      case "preco": corpo = base(hl(precoBloco)); break;
+      case "parcelas": corpo = base(precoBloco + hl(`<p class="m-parc">${parcela || "ou em até 3x sem juros"}</p>`)); break;
+      case "pix": corpo = base(precoBloco + (parcela ? `<p class="m-parc">${parcela}</p>` : "") + hl(`<p class="m-pix">◆ ${pix} <b>-5%</b></p>`)); break;
+      case "botao": corpo = base(precoBloco, hl(btn()) + `<p class="m-nota">Fixo no rodapé da tela no celular</p>`); break;
+      case "avaliacoes": corpo = `${topo}${foto}<div class="m-corpo"><p class="m-nome">${nome}</p>${hl(`<p class="m-av"><span class="m-est">★★★★★</span> 4,9 <span>(86 avaliações)</span></p>`)}${precoBloco}${btn()}</div>`; break;
+      case "troca": corpo = base(precoBloco, btn(hl(`<div class="m-selos"><p>↺ <b>${esc(ia.frase_troca || "Troca grátis em até 30 dias")}</b></p><p>✓ <b>Garantia da loja</b></p></div>`))); break;
+      case "seguranca": corpo = base(precoBloco, btn(hl(`<div class="m-selos"><p>🔒 <b>Compra 100% segura</b></p><p>★ <b>Reputação no Reclame Aqui</b></p></div>`))); break;
+      case "cep": corpo = base(precoBloco, btn(hl(`<div class="m-cep"><p><b>Calcular frete e prazo</b></p><div class="m-in"><span>00000-000</span><span class="m-ok" style="background:${cor}">OK</span></div><p class="m-l">Expresso · 2 dias úteis <b>R$ 24,90</b></p><p class="m-l">Econômico · 6 dias úteis <b>R$ 14,90</b></p></div>`))); break;
+      case "prazo": corpo = base(precoBloco + hl(`<p class="m-prazo">🚚 <b>Receba até quinta-feira</b><br><span>se comprar nas próximas 3 horas</span></p>`)); break;
+      case "frete": corpo = `${hl(`<div class="m-barra" style="background:${cor}">Frete grátis acima de ${real(limiteFrete)}</div>`)}${topo}${foto}<div class="m-corpo"><p class="m-nome">${nome}</p>${precoBloco}${btn()}</div>`; break;
+      case "faq": {
+        const perguntas = Array.isArray(ia.faq) && ia.faq.length ? ia.faq.slice(0, 3)
+          : [{ pergunta: "Qual o prazo de entrega?", resposta: "Informe seu CEP no campo acima para ver o prazo exato da sua região." }, { pergunta: "Posso trocar se não gostar?", resposta: "" }, { pergunta: `Como escolher ${/saia|vestido|cal[çc]a|camis|blusa|t[êe]nis|sapat/i.test(p.nome) ? "o tamanho" : "o produto certo"}?`, resposta: "" }];
+        corpo = `${topo}<div class="m-corpo"><p class="m-nome" style="font-size:14px">Perguntas frequentes · ${nome}</p>${hl(perguntas.map((q, i) => `<div class="m-q"><b>${esc(q.pergunta)}</b><span>${i ? "+" : "−"}</span></div>${i === 0 && q.resposta ? `<p class="m-r">${esc(q.resposta)}</p>` : ""}`).join(""))}</div>`;
+        break;
+      }
+      case "whatsapp": corpo = `<div style="position:relative">${base(precoBloco)}<div class="m-whats">${hl(`<span>✆</span>`)}</div></div>`; break;
+      case "descricao": {
+        const secoes = Array.isArray(ia.descricao) && ia.descricao.length ? ia.descricao.slice(0, 4)
+          : [{ titulo: "Para quem é", texto: "Quem você atende e em que situação o produto resolve." }, { titulo: "Detalhes", texto: "Material, medidas e diferenciais." }, { titulo: "Como usar e cuidar", texto: "Passo a passo curto." }, { titulo: "O que vem", texto: "Itens incluídos na entrega." }];
+        corpo = `${topo}<div class="m-corpo"><p class="m-nome" style="font-size:14px">Sobre: ${nome}</p>${hl(secoes.map((s) => `<p class="m-sec"><b>${esc(s.titulo)}:</b> ${esc(s.texto)}</p>`).join(""))}</div>`;
+        break;
+      }
+      case "h1": corpo = `${topo}${foto}<div class="m-corpo">${hl(`<p class="m-nome" style="font-size:17px">${esc(ia.titulo_h1 || p.nome)} <span class="m-tag">H1</span></p>`)}${precoBloco}</div>`; break;
+      case "cnpj": corpo = `<div class="m-rodape"><p><b>${loja}</b></p>${hl(`<p>Razão social da ${loja}</p><p>CNPJ 00.000.000/0001-00</p><p>Endereço completo · Cidade/UF</p>`)}</div>`; break;
+      case "title": case "metadesc": case "schema": corpo = serp(id); break;
+      default: return "";
+    }
+    return `<div class="m-pdp" style="font-family:${fonte}system-ui,sans-serif">${corpo}</div>`;
+  }
+
+  const exemploHtml = (id, d) => {
     const ex = EXEMPLOS[id];
     if (!ex) return "";
+    const mock = mockPdp(id, d);
+    if (mock) {
+      return `<div class="exemplo"><small>Exemplo · aplicado à sua página</small>${mock}${ex.c ? `<code>${esc(ex.c)}</code>` : ""}</div>`;
+    }
     const img = COM_IMAGEM.has(id)
       ? `<a href="/diagnostico/exemplos/${id}.jpg" target="_blank" rel="noopener" title="Ampliar"><img class="ex-img" src="/diagnostico/exemplos/${id}.jpg" loading="lazy" alt="Exemplo aplicado numa loja fictícia"></a>`
       : "";
@@ -476,7 +581,7 @@
     return `<div class="passos">
       <div><small>1 · Problema</small><p>${esc(problema)}</p></div>
       <div><small>2 · Evidência</small><p>${esc(k.evidencia || sem)}</p>${printDoCheck(k, d)}</div>
-      <div><small>3 · O que fazer</small><p>${esc(fazer)}</p>${k.ok === true ? "" : exemploHtml(k.id)}</div>
+      <div><small>3 · O que fazer</small><p>${esc(fazer)}</p>${k.ok === true ? "" : exemploHtml(k.id, d)}</div>
     </div>`;
   }
 
@@ -519,7 +624,7 @@
       <div class="passos">
         <div><small>1 · Problema</small><p>${esc(mt.problema[st])}</p></div>
         <div><small>2 · Evidência</small><p>${esc(mt.evidencia(v))}</p>${id === "lcp" ? printRecorte(d, "lcp", "Elemento principal da tela, o que mais demorou para aparecer") : id === "cls" && st !== "bom" ? printRecorte(d, "cls", "Elemento que mais se moveu durante o carregamento") : ""}</div>
-        <div><small>3 · O que fazer</small><p>${esc(mt.fazer[st])}</p>${st === "bom" ? "" : exemploHtml(id)}</div>
+        <div><small>3 · O que fazer</small><p>${esc(mt.fazer[st])}</p>${st === "bom" ? "" : exemploHtml(id, d)}</div>
       </div>`;
     box.hidden = false;
     box.querySelector(".fechar").addEventListener("click", () => abrirExplicacao(id, d));
@@ -547,6 +652,10 @@
   });
 
   function mostrarCompleto({ ia, aviso }) {
+    // Textos personalizados pela IA entram nos exemplos visuais (camada 2)
+    if (ia?.exemplos && analise) {
+      analise.iaExemplos = { ...ia.exemplos, titulo_h1: ia.exemplos.titulo_h1 || ia.titulo_sugerido };
+    }
     $("gate").style.display = "none";
     if (ia) {
       $("iaResumo").textContent = ia.resumo;

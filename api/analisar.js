@@ -3,6 +3,7 @@
 import { validarUrl } from "../lib/url.js";
 import { extrairPagina, rodarChecks, pontuar } from "../lib/checks.js";
 import { permitir } from "../lib/limite.js";
+import { extrairProduto } from "../lib/produto.js";
 
 const UA =
   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1";
@@ -142,6 +143,7 @@ export default async function handler(req, res) {
     metricasNum: { lcpMs, cls: clsVal, tbtMs, bytes },
     screenshot: lh?.audits?.["final-screenshot"]?.details?.data || null,
     prints,
+    produto: extrairProduto(html, pagina.texto, finalUrl || url),
     // Material para o relatório com IA (enviado de volta em /api/relatorio)
     contexto: {
       title: pagina.title,
