@@ -65,8 +65,20 @@
   .bar i{display:block;height:100%;border-radius:99px}
   .metricas{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
   @media(max-width:640px){.metricas{grid-template-columns:repeat(2,1fr)}}
-  .met{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
-  .met b{display:block;font-size:20px}.met span{font-size:13px;color:var(--mut)}
+  .met{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;position:relative}
+  .met b{display:block;font-size:20px;padding-right:26px}.met span{font-size:13px;color:var(--mut)}
+  .info{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;border:1px solid #4A4A52;background:transparent;color:var(--mut);font:italic 700 13px Georgia,serif;cursor:pointer;display:grid;place-items:center}
+  .info:hover,.info[aria-expanded="true"]{border-color:var(--acc);color:var(--ink);background:var(--acc)}
+  .explica{grid-column:1/-1;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;animation:abre .18s ease}
+  @keyframes abre{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  .ex-topo{display:flex;align-items:center;gap:10px}
+  .ex-topo b{font-size:16px}
+  .selo{font-size:12px;font-weight:800;color:var(--ink);padding:2px 10px;border-radius:99px}
+  .fechar{margin-left:auto;background:none;border:0;color:var(--mut);font-size:22px;cursor:pointer;line-height:1}
+  .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+  @media(max-width:640px){.passos{grid-template-columns:1fr}}
+  .passos small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:4px}
+  .passos p{font-size:14.5px;color:#D8D6D0;line-height:1.5}
   .leaks{display:grid;gap:12px;margin-top:20px}
   .leak{display:flex;gap:16px;align-items:flex-start}
   .leak .num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--red);color:var(--ink);display:grid;place-items:center;font-weight:800}
@@ -246,9 +258,7 @@
       <div class="cat"><div class="row"><span>${esc(c.nome)}</span><span style="color:${cor(c.nota)}">${c.nota ?? "n/v"}</span></div>
       <div class="bar"><i style="width:${c.nota ?? 0}%;background:${cor(c.nota)}"></i></div></div>`).join("");
 
-    const m = d.metricas || {};
-    $("metricas").innerHTML = [["Performance", m.performance != null ? m.performance + "/100" : "–"], ["Carregamento (LCP)", m.lcp || "–"], ["Estabilidade (CLS)", m.cls || "–"], ["Peso da página", m.peso || "–"]]
-      .map(([k, v]) => `<div class="met"><b>${esc(v)}</b><span>${k}</span></div>`).join("");
+    renderMetricas(d);
     $("avisos").innerHTML = (d.avisos || []).map((a) => `<div class="aviso">${esc(a)}</div>`).join("");
 
     $("top3").innerHTML = d.top3.length
@@ -265,6 +275,109 @@
     $("ctaWhats").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Olá! Fiz o diagnóstico da minha página (nota ${n ?? "-"}) e quero agendar a auditoria: ${d.url}`)}`;
     $("resultado").style.display = "block";
     $("resultado").scrollIntoView({ behavior: "smooth" });
+  }
+
+  // ===== Métricas de velocidade com explicação (Problema → Evidência → O que fazer) =====
+  // estado: "bom" | "medio" | "ruim"; limites do Google (Core Web Vitals / PageSpeed)
+  const METRICAS = [
+    {
+      id: "perf", nome: "Performance",
+      valor: (d) => (d.metricas?.performance != null ? d.metricas.performance + "/100" : null),
+      estado: (d) => { const v = d.metricas?.performance; return v == null ? null : v >= 90 ? "bom" : v >= 50 ? "medio" : "ruim"; },
+      problema: {
+        ruim: "A página é lenta no celular. Parte dos visitantes que vêm do anúncio sai antes de ver o produto.",
+        medio: "A página carrega, mas não está rápida no celular. Há espaço para ganhar velocidade e reter mais visitantes.",
+        bom: "Nenhum problema aqui: a página é rápida no celular.",
+      },
+      evidencia: (v) => `Nota ${v} no teste do Google (PageSpeed Insights), que simula um celular em internet 4G. A partir de 90 é considerado bom; abaixo de 50, ruim.`,
+      fazer: {
+        ruim: "Comece pelas imagens: converta para WebP e reduza o tamanho. Depois revise apps e scripts instalados (chat, pixels, pop-ups, avaliações) e remova o que não usa.",
+        medio: "Otimize as imagens do topo da página e adie scripts que não são essenciais para a compra, como chat e pop-ups.",
+        bom: "Mantenha assim. Antes de instalar um app novo na loja, rode o diagnóstico de novo para ver se a nota caiu.",
+      },
+    },
+    {
+      id: "lcp", nome: "Carregamento (LCP)",
+      valor: (d) => d.metricas?.lcp || null,
+      estado: (d) => { const v = d.metricasNum?.lcpMs; return v == null ? null : v <= 2500 ? "bom" : v <= 4000 ? "medio" : "ruim"; },
+      problema: {
+        ruim: "O conteúdo principal (foto do produto ou banner) demora muito para aparecer. Nesse tempo, o cliente olha para uma tela incompleta e volta para o anúncio.",
+        medio: "O conteúdo principal demora um pouco para aparecer. O cliente percebe a espera, principalmente em internet móvel.",
+        bom: "Nenhum problema aqui: o conteúdo principal aparece rápido.",
+      },
+      evidencia: (v) => `O maior elemento da tela apareceu em ${v} no celular. O Google considera bom até 2,5 s e ruim acima de 4 s.`,
+      fazer: {
+        ruim: "Deixe a primeira imagem leve (WebP, até cerca de 150 KB) e com carregamento prioritário. Tire vídeos e carrosséis pesados do topo da página.",
+        medio: "Comprima a primeira imagem da página e confira se ela não está esperando outros scripts para carregar.",
+        bom: "Mantenha a primeira imagem leve sempre que trocar banners ou fotos do produto.",
+      },
+    },
+    {
+      id: "cls", nome: "Estabilidade (CLS)",
+      valor: (d) => d.metricas?.cls || null,
+      estado: (d) => { const v = d.metricasNum?.cls; return v == null ? null : v <= 0.1 ? "bom" : v <= 0.25 ? "medio" : "ruim"; },
+      problema: {
+        ruim: "Os elementos mudam de lugar enquanto a página carrega. O cliente toca no lugar errado, se irrita e perde a confiança na loja.",
+        medio: "Alguns elementos ainda se movem durante o carregamento, o que pode causar toques no lugar errado.",
+        bom: "Nenhum problema aqui: a página não “pula” enquanto carrega.",
+      },
+      evidencia: (v) => `Índice de instabilidade de ${v}. O Google considera bom até 0,1 e ruim acima de 0,25.`,
+      fazer: {
+        ruim: "Defina largura e altura em todas as imagens e reserve espaço fixo para banners, barras de frete grátis e pop-ups.",
+        medio: "Procure o elemento que entra depois (banner, barra de aviso, selo de avaliação) e reserve o espaço dele no layout.",
+        bom: "Mantenha: ao adicionar banners ou avisos novos, reserve o espaço deles no layout.",
+      },
+    },
+    {
+      id: "peso", nome: "Peso da página",
+      valor: (d) => d.metricas?.peso || null,
+      estado: (d) => { const v = d.metricasNum?.bytes; return v == null ? null : v <= 1_600_000 ? "bom" : v <= 3_000_000 ? "medio" : "ruim"; },
+      problema: {
+        ruim: "A página baixa muitos dados. Em internet móvel, isso deixa tudo lento e ainda consome o plano de dados do cliente.",
+        medio: "A página está um pouco pesada. Ainda funciona, mas cada megabyte a mais aumenta a espera no 4G.",
+        bom: "Nenhum problema aqui: a página tem um tamanho leve.",
+      },
+      evidencia: (v) => `A página tem ${v} no total. Para uma página de produto, o ideal é ficar abaixo de cerca de 1,5 MB; acima de 3 MB é pesado.`,
+      fazer: {
+        ruim: "Converta as imagens para WebP, use no máximo 2 variações de fonte e remova scripts de apps que você não usa mais.",
+        medio: "Revise as imagens maiores da página (geralmente banners e galeria) e comprima cada uma.",
+        bom: "Mantenha: comprima toda imagem nova antes de subir na loja.",
+      },
+    },
+  ];
+  const COR_ESTADO = { bom: "#C6F432", medio: "#F5C451", ruim: "#FF6B5A" };
+  const ROTULO_ESTADO = { bom: "Bom", medio: "Precisa melhorar", ruim: "Ruim" };
+  let metricaAberta = null;
+
+  function renderMetricas(d) {
+    metricaAberta = null;
+    $("metricas").innerHTML = METRICAS.map((mt) => {
+      const v = mt.valor(d);
+      const st = v ? mt.estado(d) : null;
+      return `<div class="met" ${st ? `style="border-color:${COR_ESTADO[st]}55"` : ""}>
+        ${v ? `<button class="info" type="button" data-id="${mt.id}" aria-label="Entender ${esc(mt.nome)}" aria-expanded="false">i</button>` : ""}
+        <b ${st ? `style="color:${COR_ESTADO[st]}"` : ""}>${esc(v || "–")}</b><span>${mt.nome}</span></div>`;
+    }).join("") + `<div class="explica" id="explica" hidden></div>`;
+    $("metricas").querySelectorAll(".info").forEach((btn) => btn.addEventListener("click", () => abrirExplicacao(btn.dataset.id, d)));
+  }
+
+  function abrirExplicacao(id, d) {
+    const box = $("explica");
+    $("metricas").querySelectorAll(".info").forEach((b) => b.setAttribute("aria-expanded", b.dataset.id === id && metricaAberta !== id ? "true" : "false"));
+    if (metricaAberta === id) { box.hidden = true; metricaAberta = null; return; }
+    metricaAberta = id;
+    const mt = METRICAS.find((x) => x.id === id);
+    const v = mt.valor(d), st = mt.estado(d) || "medio";
+    box.style.borderColor = COR_ESTADO[st];
+    box.innerHTML = `
+      <div class="ex-topo"><b>${esc(mt.nome)}: ${esc(v)}</b><span class="selo" style="background:${COR_ESTADO[st]}">${ROTULO_ESTADO[st]}</span><button class="fechar" type="button" aria-label="Fechar">×</button></div>
+      <div class="passos">
+        <div><small>1 · Problema</small><p>${esc(mt.problema[st])}</p></div>
+        <div><small>2 · Evidência</small><p>${esc(mt.evidencia(v))}</p></div>
+        <div><small>3 · O que fazer</small><p>${esc(mt.fazer[st])}</p></div>
+      </div>`;
+    box.hidden = false;
+    box.querySelector(".fechar").addEventListener("click", () => abrirExplicacao(id, d));
   }
 
   $("formLead").addEventListener("submit", async (e) => {

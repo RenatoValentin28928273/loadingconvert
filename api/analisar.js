@@ -73,7 +73,15 @@ export default async function handler(req, res) {
   const checks = rodarChecks(pagina, psi, finalUrl || url);
   const { geral, categorias, vazamentos } = pontuar(checks);
   const lh = psi?.lighthouseResult;
-  const m = (id) => lh?.audits?.[id]?.displayValue || null;
+  const num = (id) => {
+    const v = lh?.audits?.[id]?.numericValue;
+    return typeof v === "number" && Number.isFinite(v) ? v : null;
+  };
+  const virgula = (n, casas) => n.toFixed(casas).replace(".", ",");
+  const lcpMs = num("largest-contentful-paint");
+  const clsVal = num("cumulative-layout-shift");
+  const tbtMs = num("total-blocking-time");
+  const bytes = num("total-byte-weight");
 
   res.setHeader("Cache-Control", "no-store");
   return res.status(200).json({
@@ -86,15 +94,13 @@ export default async function handler(req, res) {
     checks,
     metricas: {
       performance: lh?.categories?.performance?.score != null ? Math.round(lh.categories.performance.score * 100) : null,
-      lcp: m("largest-contentful-paint"),
-      cls: m("cumulative-layout-shift"),
-      tbt: m("total-blocking-time"),
-      peso: (() => {
-        const b = lh?.audits?.["total-byte-weight"]?.numericValue;
-        if (b == null) return null;
-        return b >= 1_000_000 ? `${(b / 1_048_576).toFixed(1).replace(".", ",")} MB` : `${Math.round(b / 1024)} KB`;
-      })(),
+      lcp: lcpMs == null ? null : `${virgula(lcpMs / 1000, 1)} s`,
+      cls: clsVal == null ? null : virgula(clsVal, clsVal > 0 && clsVal < 0.01 ? 3 : 2),
+      tbt: tbtMs == null ? null : `${Math.round(tbtMs).toLocaleString("pt-BR")} ms`,
+      peso: bytes == null ? null : bytes >= 1_000_000 ? `${virgula(bytes / 1_048_576, 1)} MB` : `${Math.round(bytes / 1024)} KB`,
     },
+    // Valores brutos para a explicação de cada métrica na tela
+    metricasNum: { lcpMs, cls: clsVal, tbtMs, bytes },
     screenshot: lh?.audits?.["final-screenshot"]?.details?.data || null,
     // Material para o relatório com IA (enviado de volta em /api/relatorio)
     contexto: {
