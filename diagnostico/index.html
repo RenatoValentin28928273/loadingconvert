@@ -79,6 +79,14 @@
   @media(max-width:640px){.passos{grid-template-columns:1fr}}
   .passos small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:4px}
   .passos p{font-size:14.5px;color:#D8D6D0;line-height:1.5}
+  .info.inline{position:static;flex:none;margin-left:auto}
+  .linha-info{display:flex;align-items:center;gap:10px}
+  .leak-corpo{flex:1;min-width:0}
+  .leak-corpo:has(.det:not([hidden])) .resumo-leak{display:none}
+  .det{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:10px;animation:abre .18s ease}
+  .det .passos{margin-top:0}
+  .checks li.item{display:block;padding:6px 0;border-bottom:1px solid #1F1F24}
+  .checks li.item .rot{flex:1}
   .leaks{display:grid;gap:12px;margin-top:20px}
   .leak{display:flex;gap:16px;align-items:flex-start}
   .leak .num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--red);color:var(--ink);display:grid;place-items:center;font-weight:800}
@@ -262,7 +270,15 @@
     $("avisos").innerHTML = (d.avisos || []).map((a) => `<div class="aviso">${esc(a)}</div>`).join("");
 
     $("top3").innerHTML = d.top3.length
-      ? d.top3.map((t, i) => `<div class="leak"><div class="num">${i + 1}</div><div><h3>${esc(t.label)}</h3><p>${esc(t.dica)}</p></div></div>`).join("")
+      ? d.top3.map((t, i) => `
+        <div class="leak">
+          <div class="num">${i + 1}</div>
+          <div class="leak-corpo">
+            <div class="linha-info"><h3>${esc(t.label)}</h3>${botaoInfo("vz-" + i, t.label)}</div>
+            <p class="resumo-leak">${esc(t.problema || t.dica)}</p>
+            <div class="det" id="vz-${i}" hidden>${passosCheck({ ...t, ok: false })}</div>
+          </div>
+        </div>`).join("")
       : `<p class="muted">Não encontramos falhas graves nas checagens automáticas. A auditoria ao vivo encontra os ajustes finos.</p>`;
 
     $("gate").style.display = "block";
@@ -345,6 +361,40 @@
       },
     },
   ];
+  // ===== Problema → Evidência → O que fazer para vazamentos e checklist =====
+  const botaoInfo = (alvo, rotulo) =>
+    `<button class="info inline" type="button" data-alvo="${esc(alvo)}" aria-expanded="false" aria-label="Entender: ${esc(rotulo)}">i</button>`;
+
+  function passosCheck(k) {
+    const sem = "Não há detalhes para este ponto.";
+    let problema, fazer;
+    if (k.ok === true) {
+      problema = "Nenhum problema encontrado neste ponto.";
+      fazer = "Mantenha assim.";
+    } else if (k.ok === null) {
+      problema = "Não foi possível verificar este ponto automaticamente.";
+      fazer = "Confira na página: " + (k.dica || sem);
+    } else {
+      problema = k.problema || sem;
+      fazer = k.dica || sem;
+    }
+    return `<div class="passos">
+      <div><small>1 · Problema</small><p>${esc(problema)}</p></div>
+      <div><small>2 · Evidência</small><p>${esc(k.evidencia || sem)}</p></div>
+      <div><small>3 · O que fazer</small><p>${esc(fazer)}</p></div>
+    </div>`;
+  }
+
+  // Um clique no ⓘ abre/fecha o detalhe correspondente
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".info[data-alvo]");
+    if (!btn) return;
+    const alvo = document.getElementById(btn.dataset.alvo);
+    if (!alvo) return;
+    alvo.hidden = !alvo.hidden;
+    btn.setAttribute("aria-expanded", String(!alvo.hidden));
+  });
+
   const COR_ESTADO = { bom: "#C6F432", medio: "#F5C451", ruim: "#FF6B5A" };
   const ROTULO_ESTADO = { bom: "Bom", medio: "Precisa melhorar", ruim: "Ruim" };
   let metricaAberta = null;
@@ -426,7 +476,10 @@
       <h3 style="margin-top:24px">${esc(c.nome)} <span class="muted" style="font-weight:500">· ${c.nota ?? "n/v"}</span></h3>
       <ul class="checks">${analise.checks.filter((k) => k.cat === id).map((k) => {
         const [s, col] = icone[k.ok];
-        return `<li><span class="st" style="color:${col}">${s}</span><span>${esc(k.label)}${k.ok === false ? `<small>${esc(k.dica)}</small>` : k.ok === null ? `<small>Não foi possível verificar automaticamente.</small>` : ""}</span></li>`;
+        return `<li class="item">
+          <div class="linha-info"><span class="st" style="color:${col}">${s}</span><span class="rot">${esc(k.label)}</span>${botaoInfo("ck-" + k.id, k.label)}</div>
+          <div class="det" id="ck-${esc(k.id)}" hidden>${passosCheck(k)}</div>
+        </li>`;
       }).join("")}</ul>`).join("");
     $("completo").style.display = "block";
     $("completo").scrollIntoView({ behavior: "smooth" });

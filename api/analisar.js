@@ -90,7 +90,7 @@ export default async function handler(req, res) {
     iaDisponivel: !!process.env.ANTHROPIC_API_KEY,
     nota: geral,
     categorias,
-    top3: vazamentos.slice(0, 3).map(({ id, label, dica, cat }) => ({ id, label, dica, cat })),
+    top3: vazamentos.slice(0, 3).map(({ id, label, dica, cat, problema, evidencia }) => ({ id, label, dica, cat, problema, evidencia })),
     checks,
     metricas: {
       performance: lh?.categories?.performance?.score != null ? Math.round(lh.categories.performance.score * 100) : null,
