@@ -214,6 +214,10 @@
   .et-rec{font-weight:600}.et-prec{margin-top:13px;color:var(--mut)}
   .et-rec span,.et-prec span{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:2px}
   .et-fim{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:48px;padding:24px 28px;border:1px dashed var(--acc);border-radius:var(--r)}
+  .et-gar{display:flex;gap:16px;align-items:center}
+  .et-gar p{text-wrap:pretty}
+  .et-fim .btn{white-space:nowrap}
+  @media(max-width:560px){.et-fim{padding:20px}.et-fim .btn{width:100%;justify-content:center;padding:16px 12px}}
   @media(max-width:900px){.etapas{grid-template-columns:1fr;row-gap:0}.etapa{grid-template-rows:auto;grid-row:auto;margin-bottom:52px}}
 
   /* Antes/depois */
@@ -453,7 +457,7 @@
         <p class="et-prec"><span>Quer continuar?</span>Testes A/B e relatório mensal são do Time de Conversão.</p>
       </li>
     </ol>
-    <div class="et-fim"><p><b>Se você não aprovar o layout, devolvemos 100% da entrada.</b> Está no contrato.</p><a class="btn" href="/diagnostico/">Começar pelo diagnóstico grátis →</a></div>
+    <div class="et-fim"><div class="et-gar"><span style="font-size:28px">🛡️</span><p><b>Se você não aprovar o layout, devolvemos 100% da entrada.</b> Está no contrato.</p></div><a class="btn" href="/diagnostico/">Fazer o diagnóstico grátis →</a></div>
   </div>
 </section>
 
