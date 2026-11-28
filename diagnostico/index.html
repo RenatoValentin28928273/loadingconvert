@@ -158,8 +158,8 @@
       <form id="formLead">
         <div class="box">
           <p class="eyebrow">Grátis</p>
-          <h3 style="font-size:24px;margin-top:6px">Receba o plano de ajustes completo</h3>
-          <p class="muted" style="margin-top:6px;font-size:15px">Plano escrito com IA para a sua página, mais o checklist com todos os 28 pontos.</p>
+          <h3 style="font-size:24px;margin-top:6px" id="gateTitulo">Receba o plano de ajustes completo</h3>
+          <p class="muted" style="margin-top:6px;font-size:15px" id="gateTexto">Plano escrito com IA para a sua página, mais o checklist com todos os 28 pontos.</p>
           <div class="field"><input id="nome" placeholder="Seu nome" required autocomplete="name"></div>
           <div class="field"><input id="email" type="email" placeholder="E-mail" required autocomplete="email"></div>
           <div class="field"><input id="whats" type="tel" placeholder="WhatsApp com DDD" required autocomplete="tel"></div>
@@ -257,6 +257,11 @@
 
     $("gate").style.display = "block";
     $("completo").style.display = "none";
+    if (d.iaDisponivel === false) {
+      $("gateTitulo").textContent = "Receba o diagnóstico completo";
+      $("gateTexto").textContent = "Checklist com todos os 28 pontos e o que corrigir em cada um. Nossa equipe também te chama no WhatsApp para indicar as prioridades.";
+      $("btnLead").textContent = "Ver diagnóstico completo";
+    }
     $("ctaWhats").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Olá! Fiz o diagnóstico da minha página (nota ${n ?? "-"}) e quero agendar a auditoria: ${d.url}`)}`;
     $("resultado").style.display = "block";
     $("resultado").scrollIntoView({ behavior: "smooth" });
@@ -267,7 +272,8 @@
     if (!analise) return;
     $("erroLead").textContent = "";
     $("btnLead").disabled = true;
-    $("btnLead").textContent = "Escrevendo seu plano… (até 40 s)";
+    const textoBtn = $("btnLead").textContent;
+    $("btnLead").textContent = analise.iaDisponivel === false ? "Carregando…" : "Escrevendo seu plano… (até 40 s)";
     try {
       const lead = { nome: $("nome").value, email: $("email").value, whatsapp: $("whats").value, faturamento: $("fat").value, consentimento: $("consent").checked };
       const r = await fetch("/api/relatorio", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lead, analise }) });
@@ -278,7 +284,7 @@
       $("erroLead").textContent = err.message;
     } finally {
       $("btnLead").disabled = false;
-      $("btnLead").textContent = "Ver meu plano completo";
+      $("btnLead").textContent = textoBtn;
     }
   });
 
@@ -296,6 +302,8 @@
         <h3 style="margin-top:26px">Sugestão de título para o produto</h3><p style="font-size:20px;font-weight:700;margin-top:6px">“${esc(ia.titulo_sugerido)}”</p>
         <p class="muted" style="margin-top:22px">${esc(ia.proximo_passo)}</p>`;
     } else {
+      $("iaCard").querySelector(".eyebrow").textContent = "Próximo passo";
+      $("iaCard").querySelector("h2").textContent = "Diagnóstico recebido";
       $("iaResumo").textContent = aviso || "";
       $("iaPrio").innerHTML = ""; $("iaExtra").innerHTML = "";
     }

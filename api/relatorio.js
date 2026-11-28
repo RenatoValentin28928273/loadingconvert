@@ -84,6 +84,13 @@ export default async function handler(req, res) {
 
   await registrarLead(lead, analise);
 
+  if (!process.env.ANTHROPIC_API_KEY) {
+    return res.status(200).json({
+      ia: null,
+      aviso: "Recebemos seus dados. Nossa equipe vai revisar sua página e te chamar no WhatsApp para conversar sobre os ajustes. Enquanto isso, o checklist completo está abaixo.",
+    });
+  }
+
   const checksTxt = analise.checks
     .map((k) => `- [${k.ok === true ? "OK" : k.ok === false ? "FALHOU" : "NÃO VERIFICADO"}] (${k.cat}) ${k.label}`)
     .join("\n");

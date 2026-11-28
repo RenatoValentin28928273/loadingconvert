@@ -65,6 +65,7 @@ export default async function handler(req, res) {
   return res.status(200).json({
     url: finalUrl || url,
     analisadoEm: new Date().toISOString(),
+    iaDisponivel: !!process.env.ANTHROPIC_API_KEY,
     nota: geral,
     categorias,
     top3: vazamentos.slice(0, 3).map(({ id, label, dica, cat }) => ({ id, label, dica, cat })),
