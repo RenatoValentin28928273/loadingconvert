@@ -772,7 +772,13 @@
 
   $("novaAnalise").addEventListener("click", (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); $("url").focus(); });
   const q = new URLSearchParams(location.search).get("url");
-  if (q) { $("url").value = q; }
+  if (q) {
+    $("url").value = q;
+    // Só começa sozinho quando a pessoa acabou de enviar o formulário da página inicial (recarregar não repete)
+    let pedido = null;
+    try { pedido = sessionStorage.getItem("lc_analisar"); sessionStorage.removeItem("lc_analisar"); } catch {}
+    if (pedido === q) $("formScan").requestSubmit();
+  }
   $("yr").textContent = new Date().getFullYear();
 </script>
 </body>

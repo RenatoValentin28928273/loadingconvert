@@ -48,10 +48,61 @@
   @keyframes fill{0%,100%{opacity:.15}40%,70%{opacity:1;background:var(--acc)}}
 
   /* Hero */
-  .hero{padding:96px 0 80px;border:0}
-  .hero h1 span{color:var(--acc)}
-  .ticks{list-style:none;margin:28px 0 36px;display:grid;gap:10px;font-size:18px}
-  .ticks li::before{content:"✓";color:var(--acc);font-weight:800;margin-right:12px}
+  .hero{padding:0;border:0}
+  .hero > .wrap:first-child{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:48px;align-items:center;padding-top:32px;padding-bottom:28px}
+  .hero .loadbar{margin-bottom:20px}
+  .hero h1{font-size:clamp(31px,4.35vw,48px);line-height:1.1}
+  .hero h1 span{color:var(--acc);display:block;text-wrap:balance}
+  .hero-sub{font-size:19px;color:#CFCDC6;margin:18px 0 24px;max-width:540px;text-wrap:pretty}
+  .hero-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;max-width:560px}
+  .hero-form label{grid-column:1/-1;font-size:14px;font-weight:600}
+  .hero-form input{font:inherit;font-size:17px;min-width:0;padding:0 22px;height:58px;border-radius:999px;border:2px solid #4A4A52;background:#fff;color:#0E0E10}
+  .hero-form input::placeholder{color:#6B6B75}
+  .hero-form input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+  .hero-form .btn{border:0;font-family:inherit;cursor:pointer;height:58px;padding:0 28px;white-space:nowrap}
+  .hero-micro{font-size:15px;margin-top:12px}
+  .hero-micro::before{content:"✓";color:var(--acc);font-weight:800;margin-right:8px}
+  .hero-alt{font-size:15px;color:var(--mut);margin-top:8px}
+  .hero-alt a{color:var(--txt);font-weight:600;text-underline-offset:3px}
+  .hero-vis{position:relative;height:430px}
+  .hv-tela{position:absolute;left:0;top:0;width:208px;height:430px;border-radius:28px;border:6px solid #2A2A30;overflow:hidden;background:#fff}
+  .hv-tela img{display:block;width:100%;height:auto}
+  .hv-card{position:absolute;right:0;top:62px;width:280px;background:var(--bg2);border:1px solid #3A3A42;border-radius:22px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+  .hv-eti{display:inline-block;font-size:12px;font-weight:600;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:3px 11px;margin-bottom:14px}
+  .hv-nota{display:flex;align-items:center;gap:14px}
+  .hv-nota svg{width:78px;flex:none}
+  .hv-nota circle{fill:none;stroke:#2A2A30;stroke-width:11}
+  .hv-nota .a{stroke:#FF6B5A;stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:192.7}
+  .hv-nota text{fill:var(--txt);font-size:38px;font-weight:800}
+  .hv-nota b{font-size:15.5px;line-height:1.3}
+  .hv-tit{font-size:13px;color:var(--mut);margin:18px 0 10px}
+  .hv-card ol{list-style:none;counter-reset:v;display:grid;gap:9px}
+  .hv-card li{counter-increment:v;display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600}
+  .hv-card li::before{content:counter(v);flex:none;width:25px;height:25px;border-radius:50%;background:#FF6B5A;color:#0E0E10;display:grid;place-items:center;font-size:13px;font-weight:800}
+  .hero-conf{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between;border-top:1px solid var(--line);padding-top:18px;padding-bottom:22px;font-size:14.5px;color:var(--mut)}
+  .hero-conf b{color:var(--txt);font-weight:600}
+  nav .btn.ghost{border-color:#4A4A52;gap:0;white-space:nowrap}
+  .wa{transition:opacity .2s}
+  .wa.fora{opacity:0;pointer-events:none}
+  @media(max-width:960px){
+    .hero > .wrap:first-child{grid-template-columns:1fr;gap:36px}
+    .hero-vis{width:100%;max-width:440px;margin:0 auto}
+  }
+  @media(max-width:560px){
+    .hero > .wrap:first-child{padding-top:26px;gap:30px}
+    .hero .loadbar{margin-bottom:14px}
+    .hero h1{font-size:8.5vw}
+    .hero-sub{font-size:17px;margin:12px 0 18px}
+    .hero-form{grid-template-columns:1fr}
+    .hero-form .btn{justify-content:center}
+    .hero-vis{height:400px}
+    .hv-tela{width:178px;height:400px;border-radius:24px}
+    .hv-card{width:252px;top:48px;padding:15px}
+    .hv-card li{font-size:14px}
+    .so-d{display:none}
+    nav .btn.ghost{gap:0}
+    .hero-conf{flex-direction:column}
+  }
   .cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
   .micro{font-size:14px;color:var(--mut);margin-top:16px}
 
@@ -179,33 +230,44 @@
   <div class="wrap">
     <a href="#"><img src="logo.svg" alt="loadingconvert"></a>
     <div class="links">
-      <a href="#problema">Problema</a>
       <a href="#processo">Como funciona</a>
-      <a href="#calculadora">Calculadora</a>
+      <a href="#estudo">Exemplo</a>
       <a href="#planos">Planos</a>
       <a href="#faq">FAQ</a>
-      <a href="/diagnostico/" style="color:var(--acc)">Diagnóstico grátis</a>
     </div>
-    <a class="btn" href="#agenda">Auditoria grátis</a>
+    <a class="btn ghost" href="https://wa.me/5542999655157?text=Ol%C3%A1%21%20Quero%20agendar%20a%20auditoria%20gr%C3%A1tis%20da%20minha%20loja%20%28LP-ECOM-BR%29" target="_blank" rel="noopener"><span class="so-d">Falar no&nbsp;</span>WhatsApp</a>
   </div>
 </nav>
 
 <!-- HERO -->
 <header class="hero">
   <div class="wrap">
-    <div class="loadbar"><i></i><i></i><i></i><i></i><b>CARREGANDO… CONVERTENDO</b></div>
-    <h1>Seu tráfego já carregou.<br><span>Agora sua página precisa converter.</span></h1>
-    <ul class="ticks">
-      <li>Decisões baseadas nos dados da sua loja, não em achismo</li>
-      <li>Cada bloco da página empurra o cliente para o próximo clique</li>
-      <li>Mais vendas com o mesmo investimento em anúncio</li>
-    </ul>
-    <div class="cta-row">
-      <a class="btn" href="#agenda">Quero minha auditoria grátis →</a>
-      <a class="btn ghost" href="https://wa.me/5542999655157?text=Ol%C3%A1!%20Quero%20uma%20auditoria%20da%20minha%20loja%20(LP-ECOM-BR)" target="_blank" rel="noopener">Prefiro falar no WhatsApp</a>
+    <div class="hero-txt">
+      <div class="loadbar"><i></i><i></i><i></i><i></i><b>CRO PARA E-COMMERCE</b></div>
+      <h1>Você paga pelo clique. <span>Sua página precisa vender.</span></h1>
+      <p class="hero-sub">Redesenhamos páginas de produto e landing pages com base nos dados da sua loja. Comece descobrindo, de graça, o que trava suas vendas.</p>
+      <form class="hero-form" id="heroForm" action="/diagnostico/" method="get">
+        <label for="heroUrl">Link da sua página de produto</label>
+        <input id="heroUrl" name="url" type="text" inputmode="url" autocomplete="url" placeholder="sualoja.com.br/produto" required>
+        <button class="btn" type="submit">Analisar grátis →</button>
+      </form>
+      <p class="hero-micro">Nota e 3 vazamentos em 1 minuto, sem cadastro.</p>
+      <p class="hero-alt">Ou <a href="https://wa.me/5542999655157?text=Ol%C3%A1%21%20Quero%20agendar%20a%20auditoria%20gr%C3%A1tis%20da%20minha%20loja%20%28LP-ECOM-BR%29" target="_blank" rel="noopener">agende a auditoria grátis de 30 minutos</a></p>
     </div>
-    <p class="micro">30 minutos, sem compromisso. Você sai com uma lista do que está travando suas vendas, contratando a gente ou não.</p>
-    <p class="micro">Prefere começar sozinho? <a href="/diagnostico/" style="color:var(--acc);font-weight:600">Faça o diagnóstico automático da sua página →</a></p>
+    <div class="hero-vis" aria-hidden="true">
+      <div class="hv-tela"><img src="/img/olmeira-atual.webp" alt="" width="824" height="1888" fetchpriority="high"></div>
+      <div class="hv-card">
+        <p class="hv-eti">Exemplo de resultado</p>
+        <div class="hv-nota"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="a" cx="60" cy="60" r="52" transform="rotate(-90 60 60)"/><text x="60" y="73" text-anchor="middle">41</text></svg><b>Sua página está perdendo muitas vendas.</b></div>
+        <p class="hv-tit">Os 3 maiores vazamentos</p>
+        <ol><li>Sem avaliações de clientes</li><li>Sem cálculo de frete por CEP</li><li>Sem parcelamento visível</li></ol>
+      </div>
+    </div>
+  </div>
+  <div class="wrap hero-conf">
+    <span><b>Layout não aprovado? 100% da entrada de volta</b></span>
+    <span>Página pronta em cerca de 15 dias úteis</span>
+    <span>Shopify, Nuvemshop, Yampi, Tray e VTEX</span>
   </div>
 </header>
 
@@ -487,6 +549,15 @@
 </a>
 
 <script>
+  // Formulário da dobra: avisa o diagnóstico para começar sozinho
+  document.getElementById('heroForm').addEventListener('submit', () => {
+    try { sessionStorage.setItem('lc_analisar', document.getElementById('heroUrl').value); } catch {}
+  });
+
+  // WhatsApp flutuante só depois da primeira dobra
+  const wa = document.querySelector('.wa');
+  new IntersectionObserver(([e]) => wa.classList.toggle('fora', e.isIntersecting), { rootMargin: '-120px 0px 0px 0px' }).observe(document.querySelector('.hero'));
+
   // Atual / Proposta (celular)
   const telas = document.getElementById('telas');
   telas.querySelectorAll('.troca button').forEach(b => b.addEventListener('click', () => {
