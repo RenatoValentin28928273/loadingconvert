@@ -40,5 +40,4 @@ function doPost(e) {
 5. Copie a **URL do app da Web** (termina em `/exec`) e cadastre na Vercel como `LEAD_WEBHOOK_URL`.
 
 ## 4. Antes de divulgar
-- Troque o número de WhatsApp em `diagnostico/index.html` (`const WHATSAPP = ...`) e em `index.html` (`5500000000000`).
 - Custo estimado da IA: cerca de US$ 0,05 a 0,10 por relatório (só roda depois do cadastro).
