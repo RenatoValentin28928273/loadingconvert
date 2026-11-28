@@ -287,14 +287,14 @@ def doc(corpo, extra=""):
 SLIDE_CSS = """
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1350px;overflow:hidden}
-body{font-family:'Inter Tight',sans-serif;-webkit-font-smoothing:antialiased;background:#ECE7DF;color:#0E0E10;padding:52px 56px 46px;display:flex;flex-direction:column;position:relative}
+body{font-family:'Inter Tight',sans-serif;-webkit-font-smoothing:antialiased;background:#FFFFFF;color:#0E0E10;padding:52px 56px 46px;display:flex;flex-direction:column;position:relative}
 .brand{display:flex;align-items:center;gap:14px;font-size:27px}.brand b{font-weight:800}.brand span{opacity:.62}
 header{display:flex;justify-content:space-between;align-items:center}
 .count{font-size:24px;font-weight:600;opacity:.55}
 footer{display:flex;justify-content:space-between;font-size:24px;font-weight:600;opacity:.6;margin-top:auto;padding-top:26px}
 .cap{font-size:38px;line-height:1.12;font-weight:800;letter-spacing:-.035em;margin:34px 0 26px;text-wrap:balance}
 .cap i{font-style:normal;display:inline-block;width:52px;height:52px;border-radius:50%;background:#0E0E10;color:#C6F432;font-size:26px;text-align:center;line-height:52px;margin-right:14px;vertical-align:4px}
-.win{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 30px 70px rgba(60,50,30,.22);flex:none}
+.win{background:#fff;border:1px solid #E4E1DB;border-radius:18px;overflow:hidden;box-shadow:0 30px 70px rgba(60,50,30,.22);flex:none}
 .wbar{height:34px;background:#F3F1ED;display:flex;gap:8px;align-items:center;padding:0 16px;border-bottom:1px solid #E4E0D8}
 .wbar i{width:11px;height:11px;border-radius:50%;background:#D4CFC6}
 .win .vista{overflow:hidden}.win .vista img{width:100%;display:block}
