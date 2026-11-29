@@ -56,3 +56,15 @@ Post 20 (bem-estar, tília) pronto em `out/post-20-slide-01..07.jpg`, ainda não
 | Reel 01 CRO antes de mais anúncio | reel 78,7 s | 18051066251826226 | https://www.instagram.com/reel/DgVqIB9q425/ |
 
 Voz gerada por IA. O Windsor não tem opção de rótulo de IA: marcar pelo aplicativo.
+
+## Stories dos destaques (29/11/2026, publicados pelo Windsor)
+
+Ficam no ar por 24 horas (até 30/11/2026, por volta de 17h45 no horário de Brasília). Destaques ainda não criados. Capas não publicadas.
+
+| Destaque | Arquivos em `destaques/out/` | Media IDs |
+|---|---|---|
+| Comece aqui | 1-comece-1..3 | 18211155703371522, 18342503260261642, 18139661167798453 |
+| Diagnóstico | 2-diagnostico-1..2 | 18361601788264391, 17931247962430946 |
+| Auditoria | 3-auditoria-1..2 | 17942854218406913, 18110558972330645 |
+| Planos | 4-planos-1..3 | 18111318317257925, 18353851261283892, 17944945272401500 |
+| Dúvidas | 5-duvidas-1, 2, 4, 3 (nesta ordem) | 18085625237534204, 18123488347974776, 18021026123747405, 18111125765302117 |
