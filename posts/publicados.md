@@ -59,7 +59,7 @@ Voz gerada por IA. O Windsor não tem opção de rótulo de IA: marcar pelo apli
 
 ## Stories dos destaques (29/11/2026, publicados pelo Windsor)
 
-Ficam no ar por 24 horas (até 30/11/2026, por volta de 17h45 no horário de Brasília). Destaques ainda não criados. Capas não publicadas. Em 29/11, a opção "Salvar story em Itens Arquivados" foi ligada (estava desligada). O Instagram web só lista stories já arquivados: criar os destaques depois que eles expirarem.
+Ficam no ar por 24 horas (até 30/11/2026, por volta de 17h45 no horário de Brasília). Destaques ainda não criados. Capas publicadas como stories em 29/11, por volta de 18h (expiram em 30/11, no mesmo horário). Em 29/11, a opção "Salvar story em Itens Arquivados" foi ligada (estava desligada). O Instagram web só lista stories já arquivados: criar os destaques depois que eles expirarem.
 
 | Destaque | Arquivos em `destaques/out/` | Media IDs |
 |---|---|---|
@@ -68,3 +68,4 @@ Ficam no ar por 24 horas (até 30/11/2026, por volta de 17h45 no horário de Bra
 | Auditoria | 3-auditoria-1..2 | 17942854218406913, 18110558972330645 |
 | Planos | 4-planos-1..3 | 18111318317257925, 18353851261283892, 17944945272401500 |
 | Dúvidas | 5-duvidas-1, 2, 4, 3 (nesta ordem) | 18085625237534204, 18123488347974776, 18021026123747405, 18111125765302117 |
+| Capas | 1-comece-capa, 2-diagnostico-capa, 3-auditoria-capa, 4-planos-capa, 5-duvidas-capa | 18140704918637528, 18127660997318243, 18107743847657163, 18111833963211522, 18112020929193874 |
