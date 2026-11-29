@@ -48,3 +48,11 @@
 | 21 Estudo de layout: moda e bem-estar (sopro.) | carrossel 7 | 18125500426984122 | https://www.instagram.com/p/DgTdp0aiiCN/ |
 
 Post 20 (bem-estar, tília) pronto em `out/post-20-slide-01..07.jpg`, ainda não publicado.
+
+## Reel 01 (29/11/2026, publicado pelo Windsor)
+
+| Post | Formato | Media ID | Link |
+|---|---|---|---|
+| Reel 01 CRO antes de mais anúncio | reel 78,7 s | 18051066251826226 | https://www.instagram.com/reel/DgVqIB9q425/ |
+
+Voz gerada por IA. O Windsor não tem opção de rótulo de IA: marcar pelo aplicativo.
