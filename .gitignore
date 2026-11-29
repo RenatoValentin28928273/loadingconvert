@@ -8,3 +8,8 @@ node_modules/
 .vercel
 posts/wellness/_html/
 posts/moda/_html/
+
+# Reel 01: arquivos recriados pelo gerador
+posts/reels/reel01/reel.html
+posts/reels/reel01/timeline.js
+posts/reels/reel01/previa/

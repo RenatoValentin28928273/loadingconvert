@@ -1,0 +1,247 @@
+:root {
+  --bg: #0e0e10;
+  --fg: #f5f3ee;
+  --acc: #c6f432;
+  --cor: #ff6b5a;
+  --linha: #55555e;
+  --cinza: #9a9aa0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Inter Tight', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#titulo {
+  position: absolute;
+  top: 300px;
+  left: 80px;
+  right: 80px;
+  text-align: center;
+  font-size: 68px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.022em;
+  word-spacing: 0.05em;
+  text-wrap: balance;
+}
+
+.hl {
+  background: var(--acc);
+  color: var(--bg);
+  padding: 0 0.16em;
+  border-radius: 0.14em;
+  white-space: nowrap;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+#legenda {
+  position: absolute;
+  top: 1440px;
+  left: 90px;
+  right: 90px;
+  text-align: center;
+  font-size: 46px;
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+#legenda .w { opacity: 0.5; }
+#legenda .w.dito { opacity: 1; }
+#legenda .w.on { opacity: 1; color: var(--acc); }
+
+.g { position: absolute; inset: 0; opacity: 0; }
+.abs { position: absolute; }
+.centro { left: 50%; transform: translateX(-50%); }
+
+/* Grupo A: anúncio → visitas */
+.card {
+  border: 2px solid var(--linha);
+  border-radius: 22px;
+  text-align: center;
+  background: #141418;
+}
+.card .valor { font-size: 60px; font-weight: 800; letter-spacing: -0.015em; word-spacing: 0.08em; }
+.card .rot { font-size: 34px; color: var(--cinza); margin-top: 4px; }
+.seta-v { width: 3px; background: var(--cinza); transform-origin: top; }
+.seta-v::after {
+  content: '';
+  position: absolute;
+  left: -9px;
+  bottom: -2px;
+  border: 10px solid transparent;
+  border-top: 14px solid var(--cinza);
+  transform: translateY(100%);
+}
+.rot-peq { font-size: 35px; color: var(--cinza); }
+.ponto {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 3px solid #6a6a72;
+}
+
+/* Grupo B: CRO */
+.cro-grande { font-size: 300px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; text-align: center; }
+.cro-sub { font-size: 44px; color: var(--cinza); text-align: center; line-height: 1.35; }
+.barra-acc { height: 10px; background: var(--acc); border-radius: 5px; transform-origin: left; }
+
+/* Grupo C: fluxo */
+.caixa {
+  border: 2px solid var(--linha);
+  border-radius: 24px;
+  background: #141418;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  padding: 36px;
+  align-content: center;
+  justify-items: center;
+}
+.caixa .p { width: 34px; height: 34px; border-radius: 50%; border: 3px solid #6a6a72; }
+.caixa .p.on { background: var(--acc); border-color: var(--acc); }
+.pill {
+  background: var(--acc);
+  color: var(--bg);
+  font-weight: 800;
+  border-radius: 999px;
+  text-align: center;
+}
+.seta-h { height: 3px; background: var(--cinza); transform-origin: left; }
+.seta-h::after {
+  content: '';
+  position: absolute;
+  right: -2px;
+  top: -9px;
+  border: 10px solid transparent;
+  border-left: 14px solid var(--cinza);
+  transform: translateX(100%);
+}
+.legenda-caixa { font-size: 37px; color: var(--cinza); text-align: center; }
+
+/* Grupo D: fórmula */
+.fbox {
+  border: 2px solid var(--linha);
+  border-radius: 22px;
+  background: #141418;
+  text-align: center;
+  padding-top: 26px;
+}
+.fbox .rot { font-size: 34px; color: var(--cinza); }
+.fbox .val { font-size: 58px; font-weight: 800; margin-top: 18px; letter-spacing: -0.02em; word-spacing: 0.1em; position: relative; height: 70px; }
+.fbox .val span { position: absolute; left: 0; right: 0; }
+.fbox.acc { border-color: var(--acc); }
+.vezes { font-size: 48px; color: var(--cinza); font-weight: 600; }
+.resultado { font-size: 124px; font-weight: 800; letter-spacing: -0.03em; word-spacing: 0.08em; font-variant-numeric: tabular-nums; text-align: center; }
+.resultado.acc { color: var(--acc); }
+.tag {
+  border: 2px solid var(--acc);
+  color: var(--acc);
+  border-radius: 999px;
+  font-size: 36px;
+  font-weight: 600;
+  text-align: center;
+  padding: 12px 30px;
+  white-space: nowrap;
+}
+.tag.cinza { border-color: var(--linha); color: var(--cinza); }
+
+/* Grupo E: anúncio x CRO */
+.linha-comp .nome { font-size: 44px; font-weight: 800; }
+.linha-comp .sub { font-size: 35px; color: var(--cinza); width: 160px; }
+.trilho { height: 44px; border-radius: 12px; background: #1b1b20; position: relative; overflow: hidden; }
+.trilho .enc { position: absolute; inset: 0 auto 0 0; border-radius: 12px; background: #d9d9de; }
+.trilho .enc.acc { background: var(--acc); }
+.trilho.hoje { overflow: visible; }
+.trilho.hoje::after { content: ''; position: absolute; left: 36%; top: -9px; bottom: -9px; border-left: 4px dashed #ff6b5a; }
+.hoje-rot { font-size: 32px; color: var(--cor); font-weight: 600; }
+
+/* Grupo F: funil */
+.f-rot { font-size: 36px; white-space: nowrap; text-align: right; color: var(--fg); }
+.f-val { font-size: 38px; font-weight: 700; color: var(--cinza); }
+.f-barra { height: 58px; border-radius: 12px; background: #d9d9de; transform-origin: left; }
+.f-barra.cor { background: var(--cor); }
+.f-rot.cor, .f-val.cor { color: var(--cor); }
+.chave {
+  border: 3px solid var(--cor);
+  border-left: 0;
+  border-radius: 0 18px 18px 0;
+}
+.aviso { font-size: 38px; font-weight: 700; color: var(--cor); }
+
+/* Grupo G: ajustes */
+.item {
+  border: 2px solid var(--linha);
+  border-radius: 22px;
+  background: #141418;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 0 34px;
+  font-size: 40px;
+  font-weight: 600;
+}
+.check {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--acc);
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+.check svg { width: 30px; height: 30px; }
+
+/* Grupo H: teste A/B */
+.ab {
+  border: 2px solid var(--linha);
+  border-radius: 26px;
+  background: #141418;
+  text-align: center;
+  padding-top: 34px;
+}
+.ab .letra { font-size: 96px; font-weight: 800; line-height: 1; }
+.ab .nome { font-size: 36px; color: var(--cinza); margin-top: 8px; }
+.ab .num { font-size: 76px; font-weight: 800; margin-top: 30px; letter-spacing: -0.02em; }
+.ab.acc { border-color: var(--acc); }
+.ab.acc .num { color: var(--acc); }
+.ab .tri { margin: 26px 40px 0; }
+
+/* Grupo I: vazamentos */
+.gota {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 84px;
+  font-weight: 800;
+  border: 4px solid var(--cor);
+  color: var(--cor);
+}
+.gota.ok { border-color: var(--acc); color: var(--bg); background: var(--acc); }
+.gota-rot { font-size: 38px; color: var(--cinza); text-align: center; }
+
+/* Grupo J: chamada */
+.cta-card {
+  background: var(--fg);
+  color: var(--bg);
+  border-radius: 30px;
+  text-align: center;
+  padding: 44px 30px 40px;
+}
+.cta-card .t1 { font-size: 70px; font-weight: 800; letter-spacing: -0.025em; }
+.cta-card .t2 { font-size: 40px; color: #55555c; margin-top: 8px; }
+.cta-linha { font-size: 54px; font-weight: 700; text-align: center; letter-spacing: -0.015em; }
+.arroba { font-size: 40px; color: var(--cinza); text-align: center; }
