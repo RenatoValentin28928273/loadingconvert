@@ -57,15 +57,19 @@ Post 20 (bem-estar, tília) pronto em `out/post-20-slide-01..07.jpg`, ainda não
 
 Voz gerada por IA. O Windsor não tem opção de rótulo de IA: marcar pelo aplicativo.
 
-## Stories dos destaques (29/11/2026, publicados pelo Windsor)
+## Destaques (29/11/2026)
 
-Ficam no ar por 24 horas (até 30/11/2026, por volta de 17h45 no horário de Brasília). Destaques ainda não criados. Capas publicadas como stories em 29/11, por volta de 18h (expiram em 30/11, no mesmo horário). Em 29/11, a opção "Salvar story em Itens Arquivados" foi ligada (estava desligada). O Instagram web só lista stories que estão no arquivo: as 5 capas já aparecem; os 14 de conteúdo, publicados antes da mudança, não aparecem (conferido em 29/11 às 18h10).
+5 destaques criados pelo Instagram web, nesta ordem no perfil: Comece aqui, Diagnóstico, Auditoria, Planos, Dúvidas. A opção "Salvar story em Itens Arquivados" foi ligada (estava desligada); sem ela, os stories não aparecem na lista do destaque.
 
-| Destaque | Arquivos em `destaques/out/` | Media IDs |
-|---|---|---|
-| Comece aqui | 1-comece-1..3 | 18211155703371522, 18342503260261642, 18139661167798453 |
-| Diagnóstico | 2-diagnostico-1..2 | 18361601788264391, 17931247962430946 |
-| Auditoria | 3-auditoria-1..2 | 17942854218406913, 18110558972330645 |
-| Planos | 4-planos-1..3 | 18111318317257925, 18353851261283892, 17944945272401500 |
-| Dúvidas | 5-duvidas-1, 2, 4, 3 (nesta ordem) | 18085625237534204, 18123488347974776, 18021026123747405, 18111125765302117 |
-| Capas | 1-comece-capa, 2-diagnostico-capa, 3-auditoria-capa, 4-planos-capa, 5-duvidas-capa | 18140704918637528, 18127660997318243, 18107743847657163, 18111833963211522, 18112020929193874 |
+Os 14 stories da primeira publicação (17h45 a 17h49) ficaram fora do arquivo: foram publicados de novo e os 14 antigos, excluídos. Capas publicadas como stories às 18h01, usadas como capa e retiradas do conteúdo dos destaques. Não excluir as capas do arquivo.
+
+| Destaque | Link | Arquivos em `destaques/out/` | Media IDs |
+|---|---|---|---|
+| Comece aqui | instagram.com/stories/highlights/17941697154123740 | 1-comece-1..3 | 18652966312043896, 18138457223506489, 18093605999307271 |
+| Diagnóstico | instagram.com/stories/highlights/18664009210004229 | 2-diagnostico-1..2 | 18126487075925801, 18090336572312747 |
+| Auditoria | instagram.com/stories/highlights/18137804578682062 | 3-auditoria-1..2 | 18171360622490721, 17999852502021009 |
+| Planos | instagram.com/stories/highlights/17918241258515154 | 4-planos-1..3 | 18106955276377423, 18132056641861934, 17876075817641550 |
+| Dúvidas | instagram.com/stories/highlights/18143529272509195 | 5-duvidas-1..4 | 18455448331124232, 18645333172015044, 18134627446691366, 18025771874943863 |
+| Capas | | 1-comece-capa a 5-duvidas-capa | 18140704918637528, 18127660997318243, 18107743847657163, 18111833963211522, 18112020929193874 |
+
+Repetidos fora dos destaques, expiram em 30/11 por volta de 18h14: 1-comece-2 (18102993986438738) e 1-comece-3 (18095688452696224). O 1-comece-1 falhou na primeira tentativa e os dois foram publicados de novo para manter a ordem.
